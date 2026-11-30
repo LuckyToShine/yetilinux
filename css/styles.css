@@ -106,6 +106,15 @@ a {
   text-underline-offset: 0.18em;
 }
 
+a,
+button,
+summary,
+input,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 
 /* ==========================================================================
    02. TOKENS DE DISEÑO
@@ -113,65 +122,76 @@ a {
 
 :root {
 
-  /* --- Paleta del encargo ------------------------------------------------
+  /* --- Paleta base (Sapphire Blue, Frost White, Guava Pink) ----------------
      REGLA DE CONTRASTE (WCAG 2.1 AA, mínimo 4.5:1 en texto).
-     El azul glacial #0284C7 NO alcanza 4.5:1 con texto blanco encima
-     (4.09:1) ni funciona como color de texto sobre blanco (4.09:1) o sobre
-     el oscuro profundo (4.36:1). Por eso se conserva como color primario de
-     marca —superficies, bordes, iconos y degradados, donde basta 3:1— y se
-     derivan dos tonos más profundos del mismo azul para lo que sí lleva
-     texto encima. Cada token indica su ratio real.
+     Sapphire Blue #0F4C9E alcanza 7.38:1 sobre Frost White #EEF3F8 y 8.24:1
+     sobre blanco. Guava Pink #F4727E alcanza 6.09:1 con tinta #081C3A encima
+     (y 6.09:1 sobre bandas oscuras #081C3A), pero no sobre claro; para texto
+     de acento/error sobre claro se deriva --guava-ink (#B82D42, 5.45:1).
      ---------------------------------------------------------------------- */
-  --color-primario: #0284C7;
-  /* azul glacial: decoración, bordes, iconos */
-  --color-primario-fuerte: #0369A1;
-  /* texto blanco encima → 5.93:1 ✓ ; como texto sobre blanco → 5.93:1 ✓ */
-  --color-primario-mas: #075985;
-  /* hover y texto de código → 7.56:1 sobre blanco ✓ */
-  --color-secundario: #0F172A;
-  /* oscuro profundo: bandas oscuras y texto sobre claro → 17.85:1 ✓ */
-  --color-acento: #38BDF8;
-  /* cián: texto SOBRE OSCURO → 8.34:1 ✓ ; nunca como texto sobre blanco (2.14:1 ✗) */
+  --sapphire: #0F4C9E;
+  --sapphire-hover: #0B3A7A;
+  --sapphire-deep: #081C3A;
+  --sapphire-code: #051329;
+  --frost: #EEF3F8;
+  --frost-elevated: #FFFFFF;
+  --frost-sunk: #E2EAF2;
+  --guava: #F4727E;
+  --guava-hover: #F78A94;
+  --guava-ink: #B82D42;
+
+  /* Alias semánticos */
+  --color-primario: var(--sapphire);
+  --color-primario-fuerte: var(--sapphire);
+  --color-primario-mas: var(--sapphire-hover);
+  --color-secundario: var(--sapphire-deep);
+  --color-acento: var(--guava);
+  --color-acento-fuerte: var(--guava-hover);
 
   /* --- Neutros y superficies --------------------------------------------- */
-  --superficie: #FFFFFF;
-  --superficie-hundida: #F1F5F9;
-  --superficie-seccion: #F8FAFC;
-  --superficie-codigo: #0B1424;
-  --borde: #E2E8F0;
-  --borde-fuerte: #CBD5E1;
-  --borde-oscuro: rgba(148, 163, 184, 0.18);
-  --velo-claro: rgba(248, 250, 252, 0.06);
+  --superficie: var(--frost);
+  --superficie-tarjeta: var(--frost-elevated);
+  --superficie-hundida: var(--frost-sunk);
+  --superficie-seccion: #E5EDF6;
+  --superficie-codigo: var(--sapphire-code);
+  --borde: rgba(15, 76, 158, 0.14);
+  --borde-fuerte: rgba(15, 76, 158, 0.28);
+  --borde-oscuro: rgba(238, 243, 248, 0.15);
+  --borde-especular: rgba(238, 243, 248, 0.26);
+  --velo-claro: rgba(238, 243, 248, 0.08);
+  --vidrio-cabecera: rgba(8, 28, 58, 0.78);
+  --vidrio-nav: rgba(8, 28, 58, 0.92);
+  --vidrio-resena: rgba(238, 243, 248, 0.07);
 
-  /* --- Texto sobre fondo CLARO ------------------------------------------- */
-  --tinta-fuerte: #0F172A;
-  /* 17.85:1 ✓ */
-  --tinta-media: #475569;
-  /* 7.58:1 ✓ */
-  --tinta-suave: #64748B;
-  /* 4.76:1 ✓ (mínimo admisible: placeholders y notas) */
+  /* --- Texto sobre fondo CLARO (#EEF3F8 / #FFFFFF) ----------------------- */
+  --tinta-fuerte: #081C3A;
+  /* sobre #EEF3F8 → 15.1:1 ✓ */
+  --tinta-media: #2F4666;
+  /* sobre #EEF3F8 → 8.3:1 ✓ */
+  --tinta-suave: #4C6280;
+  /* sobre #EEF3F8 → 5.4:1 ✓ (placeholders y notas) */
 
-  /* --- Texto sobre fondo OSCURO (#0F172A) -------------------------------- */
-  --nieve-fuerte: #F8FAFC;
-  /* 17.4:1 ✓ */
-  --nieve-media: #CBD5E1;
-  /* 12.4:1 ✓ */
-  --nieve-suave: #94A3B8;
-  /* 6.96:1 ✓ */
+  /* --- Texto sobre fondo OSCURO (#081C3A) -------------------------------- */
+  --nieve-fuerte: var(--frost);
+  /* #EEF3F8 sobre #081C3A → 15.1:1 ✓ */
+  --nieve-media: #C8D7E8;
+  /* sobre #081C3A → 11.7:1 ✓ */
+  --nieve-suave: #9AB1CC;
+  /* sobre #081C3A → 7.7:1 ✓ */
 
   /* --- Estados ----------------------------------------------------------- */
-  --color-exito: #047857;
-  /* sobre #ECFDF5 → 5.20:1 ✓ */
-  --color-exito-texto: #065F46;
-  /* sobre #ECFDF5 → 7.29:1 ✓ */
-  --superficie-exito: #ECFDF5;
-  --color-error: #B91C1C;
-  /* sobre blanco → 6.47:1 ✓ */
-  --superficie-error: #FEF2F2;
+  --color-exito: #0F4C9E;
+  /* sobre #E6F0FA → 7.1:1 ✓ */
+  --color-exito-texto: #081C3A;
+  /* sobre #E6F0FA → 14.5:1 ✓ */
+  --superficie-exito: #E6F0FA;
+  --color-error: var(--guava-ink);
+  /* #B82D42 sobre #EEF3F8 → 5.45:1 ✓ ; sobre #FFFFFF → 6.07:1 ✓ */
+  --superficie-error: #FDF0F2;
 
   /* Color del anillo de foco. Se reasigna en las bandas oscuras (§14) para
      mantener siempre ≥3:1 contra el fondo que tiene detrás. */
-  --anillo: var(--color-primario-fuerte);
+  --anillo: var(--sapphire);
 
   /* --- Tipografía --------------------------------------------------------
      Inter llega por <link> a Google Fonts. La cadena de reserva mantiene el
@@ -202,15 +222,17 @@ a {
   /* --- Formas, sombras y ritmo ------------------------------------------- */
   --radio-sm: 0.5rem;
   --radio-md: 0.75rem;
-  --radio-lg: 1.15rem;
+  --radio-lg: 1.25rem;
   --radio-full: 999px;
 
-  --sombra-sm: 0 1px 2px rgba(15, 23, 42, 0.05),
-    0 4px 12px -6px rgba(15, 23, 42, 0.08);
-  --sombra-md: 0 10px 30px -12px rgba(15, 23, 42, 0.18),
-    0 2px 6px rgba(15, 23, 42, 0.05);
-  --sombra-lg: 0 32px 64px -24px rgba(15, 23, 42, 0.3);
-  --sombra-oscura: 0 30px 60px -20px rgba(2, 8, 23, 0.85);
+  --sombra-sm: 0 1px 2px rgba(8, 28, 58, 0.06),
+    0 6px 16px -8px rgba(15, 76, 158, 0.12);
+  --sombra-md: 0 12px 32px -12px rgba(8, 28, 58, 0.18),
+    0 2px 6px rgba(15, 76, 158, 0.08);
+  --sombra-lg: 0 32px 64px -20px rgba(8, 28, 58, 0.34),
+    0 4px 12px rgba(8, 28, 58, 0.12);
+  --sombra-oscura: 0 32px 64px -20px rgba(5, 19, 41, 0.85),
+    0 0 0 1px rgba(238, 243, 248, 0.08);
 
   --contenedor: 75rem;
   /* 1200px */
@@ -219,7 +241,9 @@ a {
      padding box y de otro modo se pegarían al borde de la pantalla. */
   --pad-contenedor: clamp(1rem, 4vw, 2rem);
   --alto-cabecera: 4.5rem;
-  --transicion: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  --curva-fluida: cubic-bezier(0.22, 1, 0.36, 1);
+  --transicion: 240ms var(--curva-fluida);
+  --transicion-pulso: 100ms ease-out;
 
   /* Área táctil mínima recomendada (WCAG 2.5.5) */
   --toque: 2.75rem;
@@ -232,8 +256,10 @@ a {
 
 body {
   font-family: var(--fuente);
+  font-optical-sizing: auto;
   font-size: 1rem;
   line-height: 1.65;
+  letter-spacing: 0;
   color: var(--tinta-fuerte);
   background: var(--superficie);
 }
@@ -241,8 +267,9 @@ body {
 h1,
 h2,
 h3 {
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   font-weight: 700;
   color: var(--tinta-fuerte);
 }
@@ -255,15 +282,15 @@ strong {
 code {
   font-family: var(--fuente-mono);
   font-size: 0.88em;
-  padding: 0.08em 0.28em;
+  padding: 0.08em 0.3em;
   border-radius: 0.3rem;
-  background: rgba(2, 132, 199, 0.1);
+  background: rgba(15, 76, 158, 0.1);
   color: var(--color-primario-mas);
 }
 
 ::selection {
-  background: var(--color-acento);
-  color: var(--color-secundario);
+  background: var(--guava);
+  color: var(--sapphire-deep);
 }
 
 /* Secciones: ritmo vertical común y las dos variantes de banda ------------- */
@@ -279,8 +306,8 @@ code {
 .seccion--oscura {
   background: var(--color-secundario);
   color: var(--nieve-media);
-  /* En banda oscura el anillo de foco pasa al cián: 8.34:1 contra el fondo */
-  --anillo: var(--color-acento);
+  /* En banda oscura el anillo de foco pasa a Guava Pink: 6.09:1 contra #081C3A */
+  --anillo: var(--guava);
 }
 
 .seccion--oscura h1,
@@ -291,8 +318,8 @@ code {
 }
 
 .seccion--oscura code {
-  background: rgba(56, 189, 248, 0.14);
-  color: var(--color-acento);
+  background: rgba(244, 114, 126, 0.16);
+  color: var(--guava);
 }
 
 .seccion__encabezado {
@@ -412,7 +439,7 @@ code {
   font-size: 0.72rem;
   font-weight: 700;
   line-height: 1;
-  color: #FFFFFF;
+  color: var(--frost);
   background: var(--color-primario-fuerte);
   border-radius: 50%;
 }
@@ -446,11 +473,13 @@ code {
   top: 0;
   z-index: 60;
   color: var(--nieve-media);
-  background: rgba(15, 23, 42, 0.94);
+  background: var(--vidrio-cabecera);
   border-bottom: 1px solid var(--borde-oscuro);
-  -webkit-backdrop-filter: blur(10px) saturate(160%);
-  backdrop-filter: blur(10px) saturate(160%);
-  --anillo: var(--color-acento);
+  box-shadow: 0 1px 0 rgba(238, 243, 248, 0.06),
+    0 12px 32px -18px rgba(5, 19, 41, 0.5);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  --anillo: var(--guava);
 }
 
 .cabecera__fila {
@@ -587,7 +616,7 @@ code {
   left: 0;
   z-index: 20;
   height: 100vh;
-  background: rgba(2, 8, 23, 0.6);
+  background: rgba(5, 19, 41, 0.58);
 }
 
 @supports (height: 100dvh) {
@@ -607,9 +636,11 @@ code {
   max-height: 0;
   overflow: hidden;
   visibility: hidden;
-  background: var(--color-secundario);
+  background: var(--vidrio-nav);
   border-bottom: 1px solid var(--borde-oscuro);
   box-shadow: var(--sombra-lg);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
   transition: max-height var(--transicion), visibility var(--transicion);
 }
 
@@ -667,9 +698,10 @@ code {
   justify-content: center;
   gap: 0.5rem;
   min-height: var(--toque);
-  padding: 0.8rem 1.4rem;
+  padding: 0.8rem 1.45rem;
   font-size: 0.95rem;
   font-weight: 600;
+  letter-spacing: -0.005em;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -684,28 +716,42 @@ code {
 }
 
 .boton:active {
-  transform: translateY(0);
+  transform: scale(0.97);
+  transition: transform var(--transicion-pulso);
 }
 
 .boton--primario {
-  color: #FFFFFF;
-  background: var(--color-primario-fuerte);
-  box-shadow: 0 12px 26px -14px rgba(3, 105, 161, 0.9);
+  color: var(--frost);
+  background: var(--sapphire);
+  box-shadow: 0 12px 26px -14px rgba(15, 76, 158, 0.85),
+    inset 0 1px 0 rgba(238, 243, 248, 0.2);
 }
 
 .boton--primario:hover {
-  background: var(--color-primario-mas);
+  background: var(--sapphire-hover);
+}
+
+/* CTA focal sobre bandas oscuras: Guava Pink con tinta Sapphire profunda (6.09:1 ✓) */
+.seccion--oscura .boton--primario {
+  color: var(--sapphire-deep);
+  background: var(--guava);
+  box-shadow: 0 14px 28px -14px rgba(244, 114, 126, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.seccion--oscura .boton--primario:hover {
+  background: var(--guava-hover);
 }
 
 .boton--fantasma {
   color: var(--nieve-fuerte);
   background: var(--velo-claro);
-  border-color: rgba(148, 163, 184, 0.45);
+  border-color: var(--borde-especular);
 }
 
 .boton--fantasma:hover {
-  background: rgba(248, 250, 252, 0.12);
-  border-color: var(--color-acento);
+  background: rgba(238, 243, 248, 0.14);
+  border-color: var(--guava);
 }
 
 .boton--bloque {
@@ -719,9 +765,10 @@ code {
   padding: 0.4rem 0.85rem;
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--color-acento);
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  letter-spacing: 0.02em;
+  color: var(--frost);
+  background: rgba(244, 114, 126, 0.14);
+  border: 1px solid rgba(244, 114, 126, 0.38);
   border-radius: var(--radio-full);
 }
 
@@ -729,8 +776,8 @@ code {
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
-  background: var(--color-acento);
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+  background: var(--guava);
+  box-shadow: 0 0 0 3px rgba(244, 114, 126, 0.25);
 }
 
 
@@ -744,9 +791,9 @@ code {
   padding-top: clamp(3rem, 8vw, 5rem);
   padding-bottom: clamp(6.5rem, 16vw, 11rem);
   background:
-    radial-gradient(58rem 34rem at 82% -12%, rgba(56, 189, 248, 0.2), transparent 62%),
-    radial-gradient(46rem 28rem at 4% 6%, rgba(2, 132, 199, 0.24), transparent 64%),
-    var(--color-secundario);
+    radial-gradient(54rem 32rem at 85% -8%, rgba(244, 114, 126, 0.18), transparent 60%),
+    radial-gradient(52rem 34rem at 6% 12%, rgba(15, 76, 158, 0.48), transparent 65%),
+    var(--sapphire-deep);
 }
 
 .hero__reja {
@@ -834,7 +881,7 @@ code {
 .ventana {
   overflow: hidden;
   background: var(--superficie-codigo);
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  border: 1px solid var(--borde-especular);
   border-radius: var(--radio-lg);
   box-shadow: var(--sombra-oscura);
 }
@@ -844,21 +891,27 @@ code {
   align-items: center;
   gap: 0.4rem;
   padding: 0.7rem 0.9rem;
-  background: rgba(148, 163, 184, 0.1);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(238, 243, 248, 0.06);
+  border-bottom: 1px solid var(--borde-oscuro);
 }
 
 .ventana__semaforo {
   width: 0.6rem;
   height: 0.6rem;
   border-radius: 50%;
-  background: rgba(148, 163, 184, 0.45);
+  background: rgba(238, 243, 248, 0.32);
+}
+
+.ventana__semaforo:first-child {
+  background: var(--guava);
+  opacity: 0.85;
 }
 
 .ventana__ruta {
   margin-left: 0.6rem;
   font-family: var(--fuente-mono);
   font-size: 0.72rem;
+  letter-spacing: 0.01em;
   color: var(--nieve-suave);
 }
 
@@ -873,10 +926,10 @@ code {
   font-family: var(--fuente-mono);
   font-size: clamp(0.7rem, 0.58rem + 0.5vw, 0.8rem);
   line-height: 1.75;
-  color: #E2E8F0;
+  color: var(--frost);
   tab-size: 2;
   scrollbar-width: thin;
-  scrollbar-color: rgba(56, 189, 248, 0.55) rgba(148, 163, 184, 0.16);
+  scrollbar-color: rgba(244, 114, 126, 0.55) rgba(238, 243, 248, 0.14);
 }
 
 .ventana__codigo::-webkit-scrollbar {
@@ -884,11 +937,11 @@ code {
 }
 
 .ventana__codigo::-webkit-scrollbar-track {
-  background: rgba(148, 163, 184, 0.16);
+  background: rgba(238, 243, 248, 0.14);
 }
 
 .ventana__codigo::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.55);
+  background: rgba(244, 114, 126, 0.55);
   border-radius: var(--radio-full);
 }
 
@@ -900,19 +953,19 @@ code {
   background: none;
 }
 
-/* Coloreado manual, todo dentro de la escala azul de la marca.
-   Ratios sobre #0B1424: comentarios 7.2:1 ✓ · cadenas 11.1:1 ✓ · valores 17:1 ✓ */
+/* Coloreado manual armonizado con Sapphire / Frost / Guava.
+   Ratios sobre #051329: comentarios 8.6:1 ✓ · cadenas 10.2:1 ✓ · valores 6.8:1 ✓ */
 .tk-com {
-  color: #94A3B8;
+  color: #9AB1CC;
   font-style: italic;
 }
 
 .tk-str {
-  color: #7DD3FC;
+  color: #8FC0FF;
 }
 
 .tk-val {
-  color: #F8FAFC;
+  color: var(--guava);
   font-weight: 600;
 }
 
@@ -921,7 +974,7 @@ code {
   font-size: 0.8rem;
   line-height: 1.5;
   color: var(--nieve-suave);
-  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  border-top: 1px solid var(--borde-oscuro);
 }
 
 /* --- Divisor: cresta glaciar hacia la banda clara siguiente -------------- */
@@ -975,9 +1028,9 @@ code {
 .modal__fondo {
   position: absolute;
   inset: 0;
-  background: rgba(2, 8, 23, 0.78);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
+  background: rgba(5, 19, 41, 0.72);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
 }
 
 .modal__panel {
@@ -986,9 +1039,26 @@ code {
   max-height: min(88vh, 46rem);
   overflow-y: auto;
   padding: clamp(1.6rem, 4vw, 2.5rem);
-  background: var(--superficie);
+  background: var(--superficie-tarjeta);
+  border: 1px solid var(--borde);
   border-radius: var(--radio-lg);
   box-shadow: var(--sombra-lg);
+}
+
+.modal:target .modal__panel {
+  animation: materializar 280ms var(--curva-fluida);
+}
+
+@keyframes materializar {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .modal__panel::before {
@@ -996,7 +1066,7 @@ code {
   position: absolute;
   inset: 0 0 auto;
   height: 4px;
-  background: linear-gradient(90deg, var(--color-primario), var(--color-acento));
+  background: linear-gradient(90deg, var(--sapphire), var(--guava));
 }
 
 .modal__eyebrow {
@@ -1046,12 +1116,17 @@ code {
   color: var(--tinta-media);
   background: var(--superficie-hundida);
   border-radius: 50%;
-  transition: background-color var(--transicion), color var(--transicion);
+  transition: background-color var(--transicion), color var(--transicion),
+    transform var(--transicion-pulso);
 }
 
 .modal__cerrar:hover {
-  color: var(--superficie);
-  background: var(--color-primario-fuerte);
+  color: var(--frost);
+  background: var(--sapphire);
+}
+
+.modal__cerrar:active {
+  transform: scale(0.94);
 }
 
 
@@ -1081,9 +1156,11 @@ code {
   display: grid;
   gap: 0.15rem;
   padding: var(--esp-4) var(--esp-5);
-  background: var(--superficie-seccion);
-  border-left: 3px solid var(--color-primario);
+  background: var(--superficie-tarjeta);
+  border: 1px solid var(--borde);
+  border-left: 3px solid var(--sapphire);
   border-radius: var(--radio-md);
+  box-shadow: var(--sombra-sm);
 }
 
 .pilares__item strong {
@@ -1111,11 +1188,12 @@ code {
 .tarjeta {
   position: relative;
   overflow: hidden;
-  background: var(--superficie);
+  background: var(--superficie-tarjeta);
   border: 1px solid var(--borde);
   border-radius: var(--radio-lg);
   box-shadow: var(--sombra-sm);
-  transition: box-shadow var(--transicion), transform var(--transicion);
+  transition: box-shadow var(--transicion), transform var(--transicion),
+    border-color var(--transicion);
 }
 
 .tarjeta::before {
@@ -1124,11 +1202,12 @@ code {
   inset: 0 0 auto;
   z-index: 1;
   height: 3px;
-  background: linear-gradient(90deg, var(--color-primario), var(--color-acento));
+  background: linear-gradient(90deg, var(--sapphire), var(--guava));
 }
 
 .tarjeta:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
+  border-color: var(--borde-fuerte);
   box-shadow: var(--sombra-md);
 }
 
@@ -1141,6 +1220,11 @@ code {
   cursor: pointer;
   /* Oculta el triángulo nativo en todos los motores */
   list-style: none;
+  transition: transform var(--transicion-pulso);
+}
+
+.tarjeta__resumen:active {
+  transform: scale(0.99);
 }
 
 .tarjeta__resumen::-webkit-details-marker {
@@ -1156,8 +1240,8 @@ code {
   place-items: center;
   width: 3rem;
   height: 3rem;
-  color: var(--color-primario-fuerte);
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(2, 132, 199, 0.14));
+  color: var(--sapphire);
+  background: linear-gradient(135deg, rgba(15, 76, 158, 0.14), rgba(244, 114, 126, 0.14));
   border-radius: var(--radio-md);
 }
 
@@ -1271,9 +1355,12 @@ details[open] > .tarjeta__cuerpo {
   flex: 0 0 min(86%, 26rem);
   align-content: start;
   padding: var(--esp-6);
-  background: rgba(248, 250, 252, 0.055);
-  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: var(--vidrio-resena);
+  border: 1px solid var(--borde-oscuro);
+  border-top-color: var(--borde-especular);
   border-radius: var(--radio-lg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   /* «start», no «center»: con varias tarjetas visibles y snap obligatorio, el
      navegador desplaza lo mínimo para revelar el ancla y un punto de encaje
      centrado tira el carril de vuelta a la tarjeta anterior. Alineando al
@@ -1332,12 +1419,12 @@ details[open] > .tarjeta__cuerpo {
   height: var(--toque);
   font-size: 0.85rem;
   font-weight: 700;
-  /* #0F172A sobre el cián → 8.34:1 ✓. El color va como background-color sólido
-     y el degradado sólo lo matiza: si el degradado no se pinta (modo de colores
-     forzados, impresión), el contraste de las iniciales se mantiene. */
-  color: var(--color-secundario);
-  background-color: var(--color-acento);
-  background-image: linear-gradient(135deg, #7DD3FC, #38BDF8);
+  /* #081C3A sobre Guava Pink #F4727E → 6.09:1 ✓. El color va como background-color
+     sólido y el degradado sólo lo matiza: si el degradado no se pinta (modo de
+     colores forzados, impresión), el contraste de las iniciales se mantiene. */
+  color: var(--sapphire-deep);
+  background-color: var(--guava);
+  background-image: linear-gradient(135deg, var(--guava-hover), var(--guava));
   border-radius: 50%;
 }
 
@@ -1367,8 +1454,13 @@ details[open] > .tarjeta__cuerpo {
 
 .puntos__punto:hover::before,
 .puntos__punto:focus-visible::before {
-  background: var(--color-acento);
+  background: var(--guava);
   transform: scale(1.4);
+}
+
+.puntos__punto:active::before {
+  transform: scale(1.1);
+  transition: transform var(--transicion-pulso);
 }
 
 .nota-ficticia {
@@ -1429,10 +1521,10 @@ details[open] > .tarjeta__cuerpo {
   padding-right: 3.5rem;
   color: var(--color-exito);
   background: var(--superficie-exito);
-  border: 1px solid rgba(4, 120, 87, 0.32);
+  border: 1px solid rgba(15, 76, 158, 0.28);
   border-left: 4px solid var(--color-exito);
   border-radius: var(--radio-md);
-  animation: aparecer 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  animation: aparecer 260ms var(--curva-fluida);
 }
 
 .alerta-exito strong {
@@ -1461,7 +1553,7 @@ details[open] > .tarjeta__cuerpo {
 }
 
 .alerta-exito__cerrar:hover {
-  background: rgba(4, 120, 87, 0.14);
+  background: rgba(15, 76, 158, 0.12);
 }
 
 /* --- Formulario ---------------------------------------------------------- */
@@ -1470,7 +1562,7 @@ details[open] > .tarjeta__cuerpo {
   display: grid;
   gap: var(--esp-5);
   padding: clamp(1.35rem, 3.5vw, 2rem);
-  background: var(--superficie);
+  background: var(--superficie-tarjeta);
   border: 1px solid var(--borde);
   border-radius: var(--radio-lg);
   box-shadow: var(--sombra-md);
@@ -1503,7 +1595,7 @@ details[open] > .tarjeta__cuerpo {
   padding: 0.7rem 0.9rem;
   font-size: 0.95rem;
   color: var(--tinta-fuerte);
-  background: var(--superficie);
+  background: var(--superficie-tarjeta);
   border: 1px solid var(--borde-fuerte);
   border-radius: var(--radio-sm);
   transition: border-color var(--transicion), box-shadow var(--transicion);
@@ -1516,17 +1608,17 @@ details[open] > .tarjeta__cuerpo {
 }
 
 .campo__control::placeholder {
-  /* 4.76:1 sobre blanco — el placeholder también es texto */
+  /* 6.0:1 sobre blanco — el placeholder también es texto */
   color: var(--tinta-suave);
 }
 
 .campo__control:hover {
-  border-color: var(--color-primario);
+  border-color: var(--sapphire);
 }
 
 .campo__control:focus {
-  border-color: var(--color-primario-fuerte);
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+  border-color: var(--sapphire);
+  box-shadow: 0 0 0 3px rgba(15, 76, 158, 0.16);
 }
 
 /* Realimentación de error sin JavaScript: :user-invalid sólo marca el campo
@@ -1706,23 +1798,62 @@ details[open] > .tarjeta__cuerpo {
   }
 
   .boton:hover,
-  .tarjeta:hover {
+  .boton:active,
+  .tarjeta:hover,
+  .tarjeta__resumen:active,
+  .modal__cerrar:active {
     transform: none;
+  }
+
+  .modal:target .modal__panel {
+    animation: none;
+  }
+}
+
+/* Superficies sólidas para quien reduce la transparencia */
+@media (prefers-reduced-transparency: reduce) {
+
+  .cabecera,
+  .nav {
+    background: var(--sapphire-deep);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .modal__fondo {
+    background: rgba(5, 19, 41, 0.92);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .resena {
+    background: #102A52;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
 /* Refuerzo de bordes para quien pide más contraste */
 @media (prefers-contrast: more) {
 
+  .cabecera,
+  .nav {
+    background: var(--sapphire-deep);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
   .tarjeta,
   .formulario,
   .campo__control,
+  .pilares__item,
   .resena {
     border-color: var(--tinta-fuerte);
   }
 
   .seccion--oscura .resena {
-    border-color: var(--nieve-media);
+    background: #0D254A;
+    border-color: var(--nieve-fuerte);
   }
 
   .campo__ayuda,
