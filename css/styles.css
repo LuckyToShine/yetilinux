@@ -1,36 +1,9 @@
 @charset "UTF-8";
 
 /* ==========================================================================
-   YETI LINUX — hoja de estilos única
-   Tema del sitio: Yeti / Yeti Linux
-   Sistema operativo educativo inmutable basado en NixOS y KDE Plasma 6.
-
-   Estrategia: Mobile-First. Los estilos base describen la vista estrecha y
-   los tres bloques de media queries del final (480px, 768px, 1024px) sólo
-   añaden lo que el espacio extra permite.
-
-   Índice
-   ---------------------------------------------------------------------------
-   01. Reset moderno
-   02. Tokens de diseño (:root)
-   03. Base y elementos
-   04. Utilidades
-   05. Cabecera y navegación (checkbox-hack)
-   06. Botones y píldoras
-   07. Hero, ventana de código y divisor glaciar
-   08. Modal CSS-only (:target)
-   09. Sobre nosotros
-   10. Servicios (<details> / <summary>)
-   11. Testimonios (CSS Scroll Snapping)
-   12. Contacto: alerta :target y formulario
-   13. Pie de página
-   14. Foco visible y preferencias del usuario
-   15. Media queries — 480px / 768px / 1024px
-   ========================================================================== */
-
-
-/* ==========================================================================
-   01. RESET MODERNO
+   YETI LINUX — hoja de estilos (Mobile-First)
+   Paleta obligatoria:
+     Sapphire Blue #0F4C9E | Frost White #EEF3F8 | Guava Pink #F4727E
    ========================================================================== */
 
 *,
@@ -46,33 +19,32 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-
-  /* Navegación fluida entre anclas. Se anula en prefers-reduced-motion (§14) */
   scroll-behavior: smooth;
-
-  /* La cabecera es sticky: reserva su altura para que los títulos no queden
-     escondidos debajo al saltar a un ancla. */
   scroll-padding-top: calc(var(--alto-cabecera) + 1.5rem);
 }
 
 body {
   min-height: 100vh;
+  font-family: var(--fuente);
+  font-optical-sizing: auto;
+  font-size: 1rem;
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: var(--tinta-fuerte);
+  background: var(--frost);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 img,
-svg,
-picture,
-video {
+svg {
   display: block;
   max-width: 100%;
 }
 
 input,
 button,
-textarea,
-select {
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -92,15 +64,12 @@ figcaption {
   overflow-wrap: break-word;
 }
 
-ul[class],
-ol[class] {
+ul[class] {
   list-style: none;
   padding: 0;
 }
 
 a {
-  /* Sin color global: cada componente de enlace declara el suyo, lo que evita
-     guerras de especificidad entre bandas claras y oscuras. */
   color: inherit;
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.18em;
@@ -108,7 +77,6 @@ a {
 
 a,
 button,
-summary,
 input,
 label {
   touch-action: manipulation;
@@ -117,97 +85,57 @@ label {
 
 
 /* ==========================================================================
-   02. TOKENS DE DISEÑO
+   TOKENS DE DISEÑO (WCAG 2.1 AA verificado)
    ========================================================================== */
 
 :root {
-
-  /* --- Paleta base (Sapphire Blue, Frost White, Guava Pink) ----------------
-     REGLA DE CONTRASTE (WCAG 2.1 AA, mínimo 4.5:1 en texto).
-     Sapphire Blue #0F4C9E alcanza 7.38:1 sobre Frost White #EEF3F8 y 8.24:1
-     sobre blanco. Guava Pink #F4727E alcanza 6.09:1 con tinta #081C3A encima
-     (y 6.09:1 sobre bandas oscuras #081C3A), pero no sobre claro; para texto
-     de acento/error sobre claro se deriva --guava-ink (#B82D42, 5.45:1).
-     ---------------------------------------------------------------------- */
-  --sapphire: #0F4C9E;
-  --sapphire-hover: #0B3A7A;
-  --sapphire-deep: #081C3A;
+  /* Paleta central */
+  --sapphire: #0F4C9E;         /* 7.38:1 sobre #EEF3F8 · 8.24:1 sobre #FFFFFF */
+  --sapphire-hover: #0B3A7A;   /* 9.90:1 sobre #EEF3F8 */
+  --sapphire-deep: #081C3A;    /* 15.20:1 sobre #EEF3F8 · 6.10:1 sobre #F4727E */
   --sapphire-code: #051329;
   --frost: #EEF3F8;
   --frost-elevated: #FFFFFF;
   --frost-sunk: #E2EAF2;
-  --guava: #F4727E;
-  --guava-hover: #F78A94;
-  --guava-ink: #B82D42;
+  --guava: #F4727E;            /* CTA focal con tinta #081C3A (6.10:1) */
+  --guava-hover: #F78A94;      /* 7.29:1 con tinta #081C3A */
+  --guava-ink: #B82D42;        /* 5.39:1 sobre #EEF3F8 · 6.01:1 sobre #FFFFFF */
 
-  /* Alias semánticos */
-  --color-primario: var(--sapphire);
-  --color-primario-fuerte: var(--sapphire);
-  --color-primario-mas: var(--sapphire-hover);
-  --color-secundario: var(--sapphire-deep);
-  --color-acento: var(--guava);
-  --color-acento-fuerte: var(--guava-hover);
+  /* Tinta sobre claro (#EEF3F8 / #FFFFFF) */
+  --tinta-fuerte: var(--sapphire-deep);
+  --tinta-media: #2F4666;      /* 8.59:1 sobre #EEF3F8 */
+  --tinta-suave: #4C6280;      /* 5.59:1 sobre #EEF3F8 */
 
-  /* --- Neutros y superficies --------------------------------------------- */
-  --superficie: var(--frost);
-  --superficie-tarjeta: var(--frost-elevated);
-  --superficie-hundida: var(--frost-sunk);
-  --superficie-seccion: #E5EDF6;
-  --superficie-codigo: var(--sapphire-code);
+  /* Tinta sobre oscuro (#081C3A) */
+  --nieve-fuerte: var(--frost);
+  --nieve-media: #C8D7E8;      /* 11.59:1 sobre #081C3A */
+  --nieve-suave: #9AB1CC;      /* 7.70:1 sobre #081C3A */
+
+  /* Bordes y vidrio */
   --borde: rgba(15, 76, 158, 0.14);
   --borde-fuerte: rgba(15, 76, 158, 0.28);
-  --borde-oscuro: rgba(238, 243, 248, 0.15);
-  --borde-especular: rgba(238, 243, 248, 0.26);
-  --velo-claro: rgba(238, 243, 248, 0.08);
-  --vidrio-cabecera: rgba(8, 28, 58, 0.78);
-  --vidrio-nav: rgba(8, 28, 58, 0.92);
-  --vidrio-resena: rgba(238, 243, 248, 0.07);
+  --borde-oscuro: rgba(238, 243, 248, 0.14);
+  --borde-especular: rgba(238, 243, 248, 0.24);
+  --vidrio-cabecera: rgba(238, 243, 248, 0.82);
+  --vidrio-nav: rgba(238, 243, 248, 0.96);
 
-  /* --- Texto sobre fondo CLARO (#EEF3F8 / #FFFFFF) ----------------------- */
-  --tinta-fuerte: #081C3A;
-  /* sobre #EEF3F8 → 15.1:1 ✓ */
-  --tinta-media: #2F4666;
-  /* sobre #EEF3F8 → 8.3:1 ✓ */
-  --tinta-suave: #4C6280;
-  /* sobre #EEF3F8 → 5.4:1 ✓ (placeholders y notas) */
-
-  /* --- Texto sobre fondo OSCURO (#081C3A) -------------------------------- */
-  --nieve-fuerte: var(--frost);
-  /* #EEF3F8 sobre #081C3A → 15.1:1 ✓ */
-  --nieve-media: #C8D7E8;
-  /* sobre #081C3A → 11.7:1 ✓ */
-  --nieve-suave: #9AB1CC;
-  /* sobre #081C3A → 7.7:1 ✓ */
-
-  /* --- Estados ----------------------------------------------------------- */
-  --color-exito: #0F4C9E;
-  /* sobre #E6F0FA → 7.1:1 ✓ */
-  --color-exito-texto: #081C3A;
-  /* sobre #E6F0FA → 14.5:1 ✓ */
-  --superficie-exito: #E6F0FA;
-  --color-error: var(--guava-ink);
-  /* #B82D42 sobre #EEF3F8 → 5.45:1 ✓ ; sobre #FFFFFF → 6.07:1 ✓ */
-  --superficie-error: #FDF0F2;
-
-  /* Color del anillo de foco. Se reasigna en las bandas oscuras (§14) para
-     mantener siempre ≥3:1 contra el fondo que tiene detrás. */
+  /* Estados */
+  --exito-fondo: #E6F0FA;
+  --error-fondo: #FDF0F2;
   --anillo: var(--sapphire);
 
-  /* --- Tipografía --------------------------------------------------------
-     Inter llega por <link> a Google Fonts. La cadena de reserva mantiene el
-     diseño si no hay red (el prototipo debe abrirse desde file://). */
+  /* Tipografía */
   --fuente: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --fuente-mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas,
+  --fuente-mono: ui-monospace, "Cascadia Mono", Consolas,
     "SFMono-Regular", "Liberation Mono", monospace;
 
-  --txt-h1: clamp(2.6rem, 1.55rem + 5vw, 4.5rem);
-  --txt-h2: clamp(1.75rem, 1.2rem + 2.3vw, 2.6rem);
-  --txt-h3: clamp(1.08rem, 0.98rem + 0.5vw, 1.25rem);
-  --txt-lead: clamp(1.02rem, 0.96rem + 0.35vw, 1.18rem);
+  --txt-h1: clamp(2.25rem, 1.35rem + 3.8vw, 3.85rem);
+  --txt-h2: clamp(1.65rem, 1.15rem + 2vw, 2.4rem);
+  --txt-h3: clamp(1.06rem, 0.98rem + 0.4vw, 1.22rem);
+  --txt-lead: clamp(1.04rem, 0.98rem + 0.35vw, 1.2rem);
 
-  /* --- Espaciado (escala de 8px con dos pasos finos) --------------------- */
-  --esp-1: 0.25rem;
+  /* Espaciado, formas y movimiento */
   --esp-2: 0.5rem;
   --esp-3: 0.75rem;
   --esp-4: 1rem;
@@ -217,60 +145,40 @@ label {
   --esp-8: 3rem;
   --esp-9: 4rem;
   --esp-10: 5rem;
-  --esp-11: 6rem;
 
-  /* --- Formas, sombras y ritmo ------------------------------------------- */
   --radio-sm: 0.5rem;
   --radio-md: 0.75rem;
   --radio-lg: 1.25rem;
-  --radio-full: 999px;
 
-  --sombra-sm: 0 1px 2px rgba(8, 28, 58, 0.06),
-    0 6px 16px -8px rgba(15, 76, 158, 0.12);
-  --sombra-md: 0 12px 32px -12px rgba(8, 28, 58, 0.18),
-    0 2px 6px rgba(15, 76, 158, 0.08);
-  --sombra-lg: 0 32px 64px -20px rgba(8, 28, 58, 0.34),
-    0 4px 12px rgba(8, 28, 58, 0.12);
-  --sombra-oscura: 0 32px 64px -20px rgba(5, 19, 41, 0.85),
-    0 0 0 1px rgba(238, 243, 248, 0.08);
+  --sombra-sm: 0 1px 2px rgba(8, 28, 58, 0.05),
+    0 6px 18px -10px rgba(15, 76, 158, 0.14);
+  --sombra-md: 0 16px 38px -16px rgba(8, 28, 58, 0.16),
+    0 2px 6px rgba(15, 76, 158, 0.06);
+  --sombra-lg: 0 30px 64px -22px rgba(8, 28, 58, 0.28),
+    0 4px 14px rgba(8, 28, 58, 0.08);
 
-  --contenedor: 75rem;
-  /* 1200px */
-  /* Un único valor para el margen lateral del contenedor: los elementos
-     posicionados en absoluto lo reutilizan, porque se sitúan respecto al
-     padding box y de otro modo se pegarían al borde de la pantalla. */
-  --pad-contenedor: clamp(1rem, 4vw, 2rem);
-  --alto-cabecera: 4.5rem;
-  --curva-fluida: cubic-bezier(0.22, 1, 0.36, 1);
-  --transicion: 240ms var(--curva-fluida);
-  --transicion-pulso: 100ms ease-out;
-
-  /* Área táctil mínima recomendada (WCAG 2.5.5) */
+  --contenedor: 70rem;
+  --pad-contenedor: clamp(1.1rem, 4vw, 2rem);
+  --alto-cabecera: 4.25rem;
   --toque: 2.75rem;
+
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --transicion: 220ms var(--curva);
+  --pulso: 100ms ease-out;
 }
 
 
 /* ==========================================================================
-   03. BASE Y ELEMENTOS
+   BASE Y TIPOGRAFÍA
    ========================================================================== */
-
-body {
-  font-family: var(--fuente);
-  font-optical-sizing: auto;
-  font-size: 1rem;
-  line-height: 1.65;
-  letter-spacing: 0;
-  color: var(--tinta-fuerte);
-  background: var(--superficie);
-}
 
 h1,
 h2,
 h3 {
   font-optical-sizing: auto;
+  font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.025em;
-  font-weight: 700;
   color: var(--tinta-fuerte);
 }
 
@@ -284,93 +192,14 @@ code {
   font-size: 0.88em;
   padding: 0.08em 0.3em;
   border-radius: 0.3rem;
-  background: rgba(15, 76, 158, 0.1);
-  color: var(--color-primario-mas);
+  background: rgba(15, 76, 158, 0.09);
+  color: var(--sapphire-hover);
 }
 
 ::selection {
   background: var(--guava);
   color: var(--sapphire-deep);
 }
-
-/* Secciones: ritmo vertical común y las dos variantes de banda ------------- */
-
-.seccion {
-  padding-block: clamp(3.5rem, 8vw, 6rem);
-}
-
-.seccion--gris {
-  background: var(--superficie-seccion);
-}
-
-.seccion--oscura {
-  background: var(--color-secundario);
-  color: var(--nieve-media);
-  /* En banda oscura el anillo de foco pasa a Guava Pink: 6.09:1 contra #081C3A */
-  --anillo: var(--guava);
-}
-
-.seccion--oscura h1,
-.seccion--oscura h2,
-.seccion--oscura h3,
-.seccion--oscura strong {
-  color: var(--nieve-fuerte);
-}
-
-.seccion--oscura code {
-  background: rgba(244, 114, 126, 0.16);
-  color: var(--guava);
-}
-
-.seccion__encabezado {
-  max-width: 60ch;
-}
-
-.seccion__titulo {
-  font-size: var(--txt-h2);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-
-.seccion__entradilla {
-  margin-top: var(--esp-4);
-  font-size: var(--txt-lead);
-  line-height: 1.7;
-  color: var(--tinta-media);
-}
-
-.seccion__entradilla--clara {
-  color: var(--nieve-media);
-}
-
-.eyebrow {
-  margin-bottom: var(--esp-3);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--color-primario-fuerte);
-}
-
-.eyebrow--claro {
-  color: var(--color-acento);
-}
-
-.parrafo {
-  margin-top: var(--esp-4);
-  line-height: 1.8;
-  color: var(--tinta-media);
-}
-
-.parrafo--destacado {
-  font-size: var(--txt-lead);
-  color: var(--tinta-fuerte);
-}
-
-
-/* ==========================================================================
-   04. UTILIDADES
-   ========================================================================== */
 
 .contenedor {
   width: 100%;
@@ -379,7 +208,6 @@ code {
   padding-inline: var(--pad-contenedor);
 }
 
-/* Visible sólo para tecnologías de asistencia */
 .solo-lectores {
   position: absolute;
   width: 1px;
@@ -392,17 +220,16 @@ code {
   border: 0;
 }
 
-/* Enlace de salto: aparece al recibir el foco de teclado */
 .salto-contenido {
   position: fixed;
   top: -6rem;
   left: 1rem;
   z-index: 200;
-  padding: 0.8rem 1.2rem;
+  padding: 0.75rem 1.15rem;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--color-secundario);
-  background: var(--color-acento);
+  color: var(--frost);
+  background: var(--sapphire);
   border-radius: var(--radio-sm);
   box-shadow: var(--sombra-lg);
   text-decoration: none;
@@ -413,73 +240,77 @@ code {
   top: 1rem;
 }
 
-/* Lista con palomita — el marcador se dibuja con texto, sin imágenes */
-.lista-check {
-  display: grid;
-  gap: 0.85rem;
-  margin-top: var(--esp-5);
+.seccion {
+  padding-block: clamp(4rem, 8vw, 6.25rem);
 }
 
-.lista-check li {
-  position: relative;
-  padding-left: 2.1rem;
+.seccion--blanca {
+  background: var(--frost-elevated);
+  border-block: 1px solid var(--borde);
+}
+
+.seccion--oscura {
+  background: var(--sapphire-deep);
+  color: var(--nieve-media);
+  --anillo: var(--guava);
+}
+
+.seccion--oscura h2,
+.seccion--oscura h3,
+.seccion--oscura strong {
+  color: var(--nieve-fuerte);
+}
+
+.seccion__encabezado {
+  max-width: 62ch;
+}
+
+.seccion__titulo {
+  font-size: var(--txt-h2);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.seccion__entradilla {
+  margin-top: var(--esp-4);
+  font-size: var(--txt-lead);
   line-height: 1.65;
   color: var(--tinta-media);
 }
 
-.lista-check li::before {
-  content: "✓";
-  position: absolute;
-  top: 0.15em;
-  left: 0;
-  display: grid;
-  place-items: center;
-  width: 1.4rem;
-  height: 1.4rem;
-  font-size: 0.72rem;
+.eyebrow {
+  margin-bottom: var(--esp-3);
+  font-size: 0.76rem;
   font-weight: 700;
-  line-height: 1;
-  color: var(--frost);
-  background: var(--color-primario-fuerte);
-  border-radius: 50%;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--sapphire);
 }
 
-/* Texto alternativo vacío para que el lector de pantalla no lea "marca de
-   verificación" en cada elemento. Se aísla en @supports porque un navegador
-   sin soporte invalidaría toda la declaración y perdería el marcador. */
-@supports (content: "x" / "y") {
-  .lista-check li::before {
-    content: "✓" / "";
-  }
+.eyebrow--claro {
+  color: var(--guava);
 }
 
-.lista-check--compacta {
-  margin-top: var(--esp-2);
-  gap: 0.5rem;
-  font-size: 0.9rem;
+.parrafo {
+  max-width: 65ch;
+  margin-top: var(--esp-4);
+  line-height: 1.72;
+  color: var(--tinta-media);
 }
 
 
 /* ==========================================================================
-   05. CABECERA Y NAVEGACIÓN
-   El estado del menú móvil vive en #nav-toggle (checkbox-hack). El input NO
-   se oculta con display:none, porque eso lo sacaría del orden de tabulación:
-   se superpone al botón con opacity:0 y área de 44x44px, de modo que
-   funciona con ratón, toque y teclado (Tab + Espacio) de forma nativa.
+   CABECERA TRANSLÚCIDA Y NAVEGACIÓN
    ========================================================================== */
 
 .cabecera {
   position: sticky;
   top: 0;
   z-index: 60;
-  color: var(--nieve-media);
   background: var(--vidrio-cabecera);
-  border-bottom: 1px solid var(--borde-oscuro);
-  box-shadow: 0 1px 0 rgba(238, 243, 248, 0.06),
-    0 12px 32px -18px rgba(5, 19, 41, 0.5);
+  border-bottom: 1px solid var(--borde);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
-  --anillo: var(--guava);
 }
 
 .cabecera__fila {
@@ -491,31 +322,24 @@ code {
   min-height: var(--alto-cabecera);
 }
 
-/* --- Marca ---------------------------------------------------------------- */
-
 .marca {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  /* Lleva el destino de pulsación del logotipo a 44px de alto */
+  gap: 0.6rem;
   padding-block: 0.25rem;
   font-weight: 800;
-  letter-spacing: -0.015em;
-  color: var(--nieve-fuerte);
+  letter-spacing: -0.02em;
+  color: var(--tinta-fuerte);
   text-decoration: none;
 }
 
-.marca__icono {
-  width: 2.25rem;
-  height: 2.25rem;
-  flex: 0 0 auto;
+.marca--clara {
+  color: var(--nieve-fuerte);
 }
 
 .marca__texto {
-  font-size: 1.05rem;
+  font-size: 1.02rem;
 }
-
-/* --- Control del menú (checkbox + etiqueta visual) ----------------------- */
 
 .nav__estado {
   position: absolute;
@@ -524,7 +348,6 @@ code {
   z-index: 30;
   width: var(--toque);
   height: var(--toque);
-  margin: 0;
   transform: translateY(-50%);
   opacity: 0;
   cursor: pointer;
@@ -539,18 +362,17 @@ code {
   place-items: center;
   width: var(--toque);
   height: var(--toque);
-  color: var(--nieve-fuerte);
-  border: 1px solid var(--borde-oscuro);
+  color: var(--tinta-fuerte);
+  border: 1px solid var(--borde-fuerte);
   border-radius: var(--radio-sm);
-  background: var(--velo-claro);
+  background: rgba(255, 255, 255, 0.7);
   transform: translateY(-50%);
 }
 
-/* Tres barras dibujadas con un span y sus dos pseudoelementos */
 .nav__barras {
   position: relative;
   display: block;
-  width: 1.35rem;
+  width: 1.25rem;
   height: 2px;
   border-radius: 2px;
   background: currentColor;
@@ -570,14 +392,13 @@ code {
 }
 
 .nav__barras::before {
-  top: -0.44rem;
+  top: -0.4rem;
 }
 
 .nav__barras::after {
-  top: 0.44rem;
+  top: 0.4rem;
 }
 
-/* Abierto: la barra central desaparece y las otras dos forman una X */
 .nav__estado:checked ~ .nav__boton .nav__barras {
   background: transparent;
 }
@@ -592,18 +413,11 @@ code {
   transform: rotate(-45deg);
 }
 
-/* El input es invisible: su foco se dibuja sobre el botón visible */
 .nav__estado:focus-visible ~ .nav__boton {
   outline: 3px solid var(--anillo);
   outline-offset: 3px;
 }
 
-/* Capa de cierre: permite plegar el menú tocando fuera del panel.
-   Va en position:absolute y no fixed a propósito: el backdrop-filter de
-   .cabecera la convierte en bloque contenedor de sus descendientes fijos, de
-   modo que un inset:… 0 0 se resolvería contra los 72px de la cabecera y el
-   velo quedaría con altura cero. Anclado a .cabecera__fila y con alto de
-   viewport, cubre la pantalla y acompaña a la cabecera sticky al desplazarse. */
 .nav__fondo {
   display: none;
 }
@@ -616,7 +430,7 @@ code {
   left: 0;
   z-index: 20;
   height: 100vh;
-  background: rgba(5, 19, 41, 0.58);
+  background: rgba(8, 28, 58, 0.35);
 }
 
 @supports (height: 100dvh) {
@@ -624,8 +438,6 @@ code {
     height: 100dvh;
   }
 }
-
-/* --- Panel de navegación ------------------------------------------------- */
 
 .nav {
   position: absolute;
@@ -637,15 +449,15 @@ code {
   overflow: hidden;
   visibility: hidden;
   background: var(--vidrio-nav);
-  border-bottom: 1px solid var(--borde-oscuro);
-  box-shadow: var(--sombra-lg);
+  border-bottom: 1px solid var(--borde);
+  box-shadow: var(--sombra-md);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
   transition: max-height var(--transicion), visibility var(--transicion);
 }
 
 .nav__estado:checked ~ .nav {
-  max-height: 24rem;
+  max-height: 20rem;
   visibility: visible;
 }
 
@@ -653,43 +465,32 @@ code {
   display: grid;
   gap: 0.15rem;
   padding: var(--esp-3);
-  margin: 0;
 }
 
 .nav__enlace {
   display: block;
-  padding: 0.75rem 1rem;
-  font-size: 0.94rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.92rem;
   font-weight: 500;
-  color: var(--nieve-media);
+  color: var(--tinta-media);
   text-decoration: none;
   border-radius: var(--radio-sm);
   transition: color var(--transicion), background-color var(--transicion);
 }
 
 .nav__enlace:hover {
-  color: var(--nieve-fuerte);
-  background: var(--velo-claro);
+  color: var(--tinta-fuerte);
+  background: rgba(15, 76, 158, 0.07);
 }
 
-/* Sección activa: no se señala sólo con color, también con una barra */
 .nav__enlace[aria-current="page"] {
   font-weight: 600;
-  color: var(--color-acento);
-}
-
-.nav__enlace[aria-current="page"]::after {
-  content: "";
-  display: block;
-  height: 2px;
-  margin-top: 0.3rem;
-  border-radius: 2px;
-  background: var(--color-acento);
+  color: var(--sapphire);
 }
 
 
 /* ==========================================================================
-   06. BOTONES Y PÍLDORAS
+   BOTONES
    ========================================================================== */
 
 .boton {
@@ -698,17 +499,15 @@ code {
   justify-content: center;
   gap: 0.5rem;
   min-height: var(--toque);
-  padding: 0.8rem 1.45rem;
+  padding: 0.85rem 1.55rem;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.005em;
-  text-align: center;
   text-decoration: none;
   cursor: pointer;
-  border: 1px solid transparent;
   border-radius: var(--radio-md);
-  transition: background-color var(--transicion), border-color var(--transicion),
-    transform var(--transicion), box-shadow var(--transicion);
+  transition: background-color var(--transicion), transform var(--transicion),
+    box-shadow var(--transicion);
 }
 
 .boton:hover {
@@ -717,299 +516,103 @@ code {
 
 .boton:active {
   transform: scale(0.97);
-  transition: transform var(--transicion-pulso);
+  transition: transform var(--pulso);
+}
+
+/* CTA focal único: Guava Pink #F4727E con tinta #081C3A (6.10:1 ✓) */
+.boton--cta {
+  color: var(--sapphire-deep);
+  background: var(--guava);
+  box-shadow: 0 12px 28px -12px rgba(244, 114, 126, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.boton--cta:hover {
+  background: var(--guava-hover);
 }
 
 .boton--primario {
   color: var(--frost);
   background: var(--sapphire);
-  box-shadow: 0 12px 26px -14px rgba(15, 76, 158, 0.85),
-    inset 0 1px 0 rgba(238, 243, 248, 0.2);
+  box-shadow: 0 10px 24px -12px rgba(15, 76, 158, 0.75);
 }
 
 .boton--primario:hover {
   background: var(--sapphire-hover);
 }
 
-/* CTA focal sobre bandas oscuras: Guava Pink con tinta Sapphire profunda (6.09:1 ✓) */
-.seccion--oscura .boton--primario {
-  color: var(--sapphire-deep);
-  background: var(--guava);
-  box-shadow: 0 14px 28px -14px rgba(244, 114, 126, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-
-.seccion--oscura .boton--primario:hover {
-  background: var(--guava-hover);
-}
-
-.boton--fantasma {
-  color: var(--nieve-fuerte);
-  background: var(--velo-claro);
-  border-color: var(--borde-especular);
-}
-
-.boton--fantasma:hover {
-  background: rgba(238, 243, 248, 0.14);
-  border-color: var(--guava);
-}
-
 .boton--bloque {
   width: 100%;
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 0.85rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--frost);
-  background: rgba(244, 114, 126, 0.14);
-  border: 1px solid rgba(244, 114, 126, 0.38);
-  border-radius: var(--radio-full);
-}
-
-.chip__punto {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--guava);
-  box-shadow: 0 0 0 3px rgba(244, 114, 126, 0.25);
-}
-
 
 /* ==========================================================================
-   07. HERO, VENTANA DE CÓDIGO Y DIVISOR GLACIAR
+   HERO Y ESCAPARATE DE ESCRITORIO KDE PLASMA
    ========================================================================== */
 
 .hero {
-  position: relative;
-  overflow: hidden;
-  padding-top: clamp(3rem, 8vw, 5rem);
-  padding-bottom: clamp(6.5rem, 16vw, 11rem);
-  background:
-    radial-gradient(54rem 32rem at 85% -8%, rgba(244, 114, 126, 0.18), transparent 60%),
-    radial-gradient(52rem 34rem at 6% 12%, rgba(15, 76, 158, 0.48), transparent 65%),
-    var(--sapphire-deep);
+  padding-top: clamp(3.5rem, 8vw, 6rem);
+  padding-bottom: clamp(4rem, 9vw, 6.5rem);
 }
 
-.hero__reja {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: var(--esp-9);
+.hero__cabecera {
+  max-width: 50rem;
+  text-align: center;
 }
 
 .hero__titulo {
-  margin-top: var(--esp-5);
   font-size: var(--txt-h1);
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-  color: var(--nieve-fuerte);
-}
-
-/* Subtítulo obligatorio del encargo: «Sitio web sobre Yeti Linux» */
-.hero__subtitulo {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin-top: var(--esp-4);
-  font-size: var(--txt-lead);
-  font-weight: 600;
-  color: var(--color-acento);
-}
-
-.hero__subtitulo::before {
-  content: "";
-  flex: 0 0 auto;
-  width: 2rem;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--color-acento);
+  line-height: 1.04;
+  letter-spacing: -0.038em;
 }
 
 .hero__descripcion {
-  max-width: 46ch;
-  margin-top: var(--esp-5);
+  max-width: 56ch;
+  margin: var(--esp-5) auto 0;
   font-size: var(--txt-lead);
-  line-height: 1.75;
-  color: var(--nieve-media);
+  line-height: 1.65;
+  color: var(--tinta-media);
 }
 
 .hero__acciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--esp-4);
-  margin-top: var(--esp-7);
+  margin-top: var(--esp-6);
 }
 
-.hero__acciones .boton {
-  flex: 1 1 14rem;
+.captura {
+  max-width: 64rem;
+  margin: clamp(2.5rem, 6vw, 4rem) auto 0;
 }
 
-/* --- Franja de datos ----------------------------------------------------- */
-
-.datos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-  gap: var(--esp-5);
-  margin-top: var(--esp-8);
-  padding-top: var(--esp-6);
-  border-top: 1px solid rgba(148, 163, 184, 0.22);
-}
-
-.datos__cifra {
-  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.75rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--color-acento);
-}
-
-.datos__etiqueta {
-  margin: 0.2rem 0 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--nieve-suave);
-}
-
-/* --- Ventana con la configuración declarativa ---------------------------- */
-
-.ventana {
+.captura__marco {
+  position: relative;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: var(--superficie-codigo);
-  border: 1px solid var(--borde-especular);
+  background: var(--frost-sunk);
+  border: 1px solid var(--borde-fuerte);
   border-radius: var(--radio-lg);
-  box-shadow: var(--sombra-oscura);
+  box-shadow: var(--sombra-lg);
 }
 
-.ventana__barra {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.7rem 0.9rem;
-  background: rgba(238, 243, 248, 0.06);
-  border-bottom: 1px solid var(--borde-oscuro);
-}
-
-.ventana__semaforo {
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: rgba(238, 243, 248, 0.32);
-}
-
-.ventana__semaforo:first-child {
-  background: var(--guava);
-  opacity: 0.85;
-}
-
-.ventana__ruta {
-  margin-left: 0.6rem;
-  font-family: var(--fuente-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.01em;
-  color: var(--nieve-suave);
-}
-
-.ventana__codigo {
-  padding: var(--esp-5) 1.25rem;
-  /* El código es contenido que necesita su propia disposición: si no cabe,
-     desplaza dentro de su caja y nunca arrastra la página (WCAG 1.4.10).
-     El tamaño máximo está calculado para que la línea más larga entre sin
-     barra en la columna del hero a partir de 1024px. */
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  font-family: var(--fuente-mono);
-  font-size: clamp(0.7rem, 0.58rem + 0.5vw, 0.8rem);
-  line-height: 1.75;
-  color: var(--frost);
-  tab-size: 2;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(244, 114, 126, 0.55) rgba(238, 243, 248, 0.14);
-}
-
-.ventana__codigo::-webkit-scrollbar {
-  height: 0.4rem;
-}
-
-.ventana__codigo::-webkit-scrollbar-track {
-  background: rgba(238, 243, 248, 0.14);
-}
-
-.ventana__codigo::-webkit-scrollbar-thumb {
-  background: rgba(244, 114, 126, 0.55);
-  border-radius: var(--radio-full);
-}
-
-/* Dentro del bloque de código, <code> no lleva la píldora de §03 */
-.ventana__codigo code {
-  padding: 0;
-  font-size: inherit;
-  color: inherit;
-  background: none;
-}
-
-/* Coloreado manual armonizado con Sapphire / Frost / Guava.
-   Ratios sobre #051329: comentarios 8.6:1 ✓ · cadenas 10.2:1 ✓ · valores 6.8:1 ✓ */
-.tk-com {
-  color: #9AB1CC;
-  font-style: italic;
-}
-
-.tk-str {
-  color: #8FC0FF;
-}
-
-.tk-val {
-  color: var(--guava);
-  font-weight: 600;
-}
-
-.ventana__pie {
-  padding: 0.85rem var(--esp-5) 1.1rem;
-  font-size: 0.8rem;
-  line-height: 1.5;
-  color: var(--nieve-suave);
-  border-top: 1px solid var(--borde-oscuro);
-}
-
-/* --- Divisor: cresta glaciar hacia la banda clara siguiente -------------- */
-
-.divisor {
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  line-height: 0;
-  /* currentColor toma el color de la sección que viene a continuación */
-  color: var(--superficie);
-}
-
-.divisor__svg {
-  display: block;
+.captura__imagen {
   width: 100%;
-  height: clamp(3.5rem, 8vw, 6.5rem);
+  height: 100%;
+  object-fit: cover;
+  font-size: 0.9rem;
+  color: var(--tinta-media);
 }
 
-.divisor__frente {
-  fill: currentColor;
-}
-
-.divisor__tras {
-  fill: currentColor;
-  opacity: 0.32;
+.captura__pie {
+  margin-top: var(--esp-3);
+  font-size: 0.84rem;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: var(--tinta-suave);
 }
 
 
 /* ==========================================================================
-   08. MODAL CSS-ONLY (:target)
-   display:none mientras está cerrado — decisión deliberada: así el contenido
-   queda fuera del orden de tabulación y del árbol de accesibilidad. Sin JS no
-   hay retención de foco ni cierre con Escape (documentado en el HTML).
+   MODAL DE DESCARGA (:target)
    ========================================================================== */
 
 .modal {
@@ -1028,31 +631,31 @@ code {
 .modal__fondo {
   position: absolute;
   inset: 0;
-  background: rgba(5, 19, 41, 0.72);
+  background: rgba(8, 28, 58, 0.56);
   -webkit-backdrop-filter: blur(12px) saturate(140%);
   backdrop-filter: blur(12px) saturate(140%);
 }
 
 .modal__panel {
   position: relative;
-  width: min(100%, 40rem);
-  max-height: min(88vh, 46rem);
+  width: min(100%, 38rem);
+  max-height: min(88vh, 44rem);
   overflow-y: auto;
-  padding: clamp(1.6rem, 4vw, 2.5rem);
-  background: var(--superficie-tarjeta);
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  background: var(--frost-elevated);
   border: 1px solid var(--borde);
   border-radius: var(--radio-lg);
   box-shadow: var(--sombra-lg);
 }
 
 .modal:target .modal__panel {
-  animation: materializar 280ms var(--curva-fluida);
+  animation: materializar 260ms var(--curva);
 }
 
 @keyframes materializar {
   from {
     opacity: 0;
-    transform: translateY(0.5rem) scale(0.96);
+    transform: translateY(0.5rem) scale(0.97);
   }
 
   to {
@@ -1061,43 +664,60 @@ code {
   }
 }
 
-.modal__panel::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 4px;
-  background: linear-gradient(90deg, var(--sapphire), var(--guava));
-}
-
-.modal__eyebrow {
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-primario-fuerte);
-}
-
 .modal__titulo {
-  margin-top: 0.5rem;
   padding-right: 2.5rem;
-  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+  font-size: clamp(1.45rem, 1.15rem + 1.2vw, 1.9rem);
   font-weight: 800;
 }
 
 .modal__intro {
-  margin-top: var(--esp-4);
-  line-height: 1.7;
+  margin-top: var(--esp-3);
   color: var(--tinta-media);
+}
+
+.lista-check {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: var(--esp-5);
+}
+
+.lista-check li {
+  position: relative;
+  padding-left: 1.75rem;
+  line-height: 1.6;
+  color: var(--tinta-media);
+}
+
+.lista-check li::before {
+  content: "✓";
+  position: absolute;
+  top: 0.2em;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--frost);
+  background: var(--sapphire);
+  border-radius: 50%;
+}
+
+@supports (content: "x" / "y") {
+  .lista-check li::before {
+    content: "✓" / "";
+  }
 }
 
 .modal__aviso {
   margin-top: var(--esp-5);
   padding: var(--esp-4);
   font-size: 0.86rem;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--tinta-media);
-  background: var(--superficie-hundida);
-  border-left: 3px solid var(--color-primario);
+  background: var(--frost);
+  border-left: 3px solid var(--sapphire);
   border-radius: var(--radio-sm);
 }
 
@@ -1114,10 +734,10 @@ code {
   width: var(--toque);
   height: var(--toque);
   color: var(--tinta-media);
-  background: var(--superficie-hundida);
+  background: var(--frost);
   border-radius: 50%;
   transition: background-color var(--transicion), color var(--transicion),
-    transform var(--transicion-pulso);
+    transform var(--pulso);
 }
 
 .modal__cerrar:hover {
@@ -1131,348 +751,150 @@ code {
 
 
 /* ==========================================================================
-   09. SOBRE NOSOTROS
+   ARQUITECTURA: PRUEBAS CONCRETAS + DECLARACIÓN NIXOS
    ========================================================================== */
 
-.sobre__reja {
-  display: grid;
-  gap: var(--esp-9);
-}
-
-.glaciar {
-  width: 100%;
-  height: auto;
-  border-radius: var(--radio-lg);
-  box-shadow: var(--sombra-md);
-}
-
-.pilares {
-  display: grid;
-  gap: var(--esp-4);
-  margin-top: var(--esp-7);
-}
-
-.pilares__item {
-  display: grid;
-  gap: 0.15rem;
-  padding: var(--esp-4) var(--esp-5);
-  background: var(--superficie-tarjeta);
-  border: 1px solid var(--borde);
-  border-left: 3px solid var(--sapphire);
-  border-radius: var(--radio-md);
-  box-shadow: var(--sombra-sm);
-}
-
-.pilares__item strong {
-  font-size: 0.95rem;
-}
-
-.pilares__item span {
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--tinta-media);
-}
-
-
-/* ==========================================================================
-   10. SERVICIOS — <details> / <summary>
-   ========================================================================== */
-
-.tarjetas {
+.pruebas {
   display: grid;
   gap: var(--esp-5);
   margin-top: var(--esp-8);
-  align-items: start;
 }
 
-.tarjeta {
-  position: relative;
-  overflow: hidden;
-  background: var(--superficie-tarjeta);
+.prueba {
+  padding: var(--esp-6);
+  background: var(--frost);
   border: 1px solid var(--borde);
   border-radius: var(--radio-lg);
-  box-shadow: var(--sombra-sm);
-  transition: box-shadow var(--transicion), transform var(--transicion),
-    border-color var(--transicion);
 }
 
-.tarjeta::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 1;
-  height: 3px;
-  background: linear-gradient(90deg, var(--sapphire), var(--guava));
-}
-
-.tarjeta:hover {
-  transform: translateY(-2px);
-  border-color: var(--borde-fuerte);
-  box-shadow: var(--sombra-md);
-}
-
-.tarjeta__resumen {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: var(--esp-4);
-  padding: var(--esp-6) var(--esp-5);
-  cursor: pointer;
-  /* Oculta el triángulo nativo en todos los motores */
-  list-style: none;
-  transition: transform var(--transicion-pulso);
-}
-
-.tarjeta__resumen:active {
-  transform: scale(0.99);
-}
-
-.tarjeta__resumen::-webkit-details-marker {
-  display: none;
-}
-
-.tarjeta__resumen::marker {
-  content: "";
-}
-
-.tarjeta__icono {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  color: var(--sapphire);
-  background: linear-gradient(135deg, rgba(15, 76, 158, 0.14), rgba(244, 114, 126, 0.14));
-  border-radius: var(--radio-md);
-}
-
-.tarjeta__tituloBloque {
-  display: grid;
-  gap: 0.2rem;
-}
-
-.tarjeta__titulo {
+.prueba__titulo {
   font-size: var(--txt-h3);
-  font-weight: 700;
-  line-height: 1.25;
   letter-spacing: -0.015em;
-  color: var(--tinta-fuerte);
 }
 
-.tarjeta__sumario {
-  font-size: 0.85rem;
-  line-height: 1.45;
-  color: var(--tinta-media);
-}
-
-.tarjeta__chevron {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-right: 2px solid var(--color-primario-fuerte);
-  border-bottom: 2px solid var(--color-primario-fuerte);
-  transform: rotate(45deg);
-  transition: transform var(--transicion);
-}
-
-details[open] > .tarjeta__resumen .tarjeta__chevron {
-  transform: rotate(-135deg);
-}
-
-.tarjeta__cuerpo {
-  display: grid;
-  gap: 0.9rem;
-  padding: var(--esp-5);
+.prueba__texto {
+  margin-top: var(--esp-2);
   font-size: 0.94rem;
-  line-height: 1.75;
+  line-height: 1.68;
   color: var(--tinta-media);
+}
+
+.declaracion {
+  display: grid;
+  gap: var(--esp-7);
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding-top: clamp(2.5rem, 6vw, 4rem);
   border-top: 1px solid var(--borde);
 }
 
-/* Sin JS no se puede animar la altura de <details> de forma fiable; se anima
-   la entrada del contenido, que sí es seguro y respeta reduced-motion. */
-details[open] > .tarjeta__cuerpo {
-  animation: aparecer 260ms cubic-bezier(0.4, 0, 0.2, 1);
+.declaracion__titulo {
+  font-size: clamp(1.35rem, 1.05rem + 1.2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
-@keyframes aparecer {
-  from {
-    opacity: 0;
-    transform: translateY(-0.35rem);
-  }
+.codigo {
+  overflow: hidden;
+  background: var(--sapphire-code);
+  border: 1px solid rgba(15, 76, 158, 0.35);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-md);
+}
 
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.codigo__ruta {
+  padding: 0.7rem 1.2rem;
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--nieve-suave);
+  border-bottom: 1px solid var(--borde-oscuro);
+}
+
+.codigo__bloque {
+  padding: var(--esp-5) 1.2rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  font-family: var(--fuente-mono);
+  font-size: clamp(0.74rem, 0.65rem + 0.35vw, 0.84rem);
+  line-height: 1.75;
+  color: var(--frost);
+  tab-size: 2;
+}
+
+.codigo__bloque code {
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+}
+
+.tk-com {
+  color: #9AB1CC;
+  font-style: italic;
+}
+
+.tk-str {
+  color: #8FC0FF;
+}
+
+.tk-val {
+  color: var(--guava);
+  font-weight: 600;
 }
 
 
 /* ==========================================================================
-   11. TESTIMONIOS — CSS Scroll Snapping
+   TESTIMONIOS
    ========================================================================== */
 
-.carril {
-  display: flex;
+.resenas {
+  display: grid;
   gap: var(--esp-5);
   margin-top: var(--esp-8);
-  padding: 0.5rem 0.25rem 1.5rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  overscroll-behavior-x: contain;
-  /* Compensa el padding del carril para que la tarjeta encajada al inicio no
-     quede con el borde cortado */
-  scroll-padding-inline-start: 0.25rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-acento) rgba(148, 163, 184, 0.22);
-}
-
-.carril::-webkit-scrollbar {
-  height: 0.5rem;
-}
-
-/* En Windows, declarar ::-webkit-scrollbar reactiva los botones de flecha
-   nativos en los extremos; se ocultan aquí y en el bloque de código. */
-.carril::-webkit-scrollbar-button,
-.ventana__codigo::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-
-.carril::-webkit-scrollbar-track {
-  background: rgba(148, 163, 184, 0.18);
-  border-radius: var(--radio-full);
-}
-
-.carril::-webkit-scrollbar-thumb {
-  background: var(--color-primario);
-  border-radius: var(--radio-full);
 }
 
 .resena {
   display: grid;
-  gap: var(--esp-4);
-  flex: 0 0 min(86%, 26rem);
-  align-content: start;
+  gap: var(--esp-5);
+  align-content: space-between;
   padding: var(--esp-6);
-  background: var(--vidrio-resena);
+  background: rgba(238, 243, 248, 0.05);
   border: 1px solid var(--borde-oscuro);
   border-top-color: var(--borde-especular);
   border-radius: var(--radio-lg);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  /* «start», no «center»: con varias tarjetas visibles y snap obligatorio, el
-     navegador desplaza lo mínimo para revelar el ancla y un punto de encaje
-     centrado tira el carril de vuelta a la tarjeta anterior. Alineando al
-     inicio, cada enlace de los puntos deja su testimonio a la vista. */
-  scroll-snap-align: start;
-  /* Amortigua el salto vertical al usar los puntos de navegación */
-  scroll-margin-block: 8rem;
-}
-
-.resena::before {
-  content: "“";
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 3.25rem;
-  line-height: 0.5;
-  color: var(--color-acento);
-  opacity: 0.6;
-}
-
-@supports (content: "x" / "y") {
-  .resena::before {
-    content: "“" / "";
-  }
 }
 
 .resena__cita p {
-  line-height: 1.8;
-  color: var(--nieve-media);
-}
-
-.resena__autor {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding-top: var(--esp-4);
-  border-top: 1px solid rgba(148, 163, 184, 0.2);
-}
-
-.resena__autor strong {
-  font-size: 0.95rem;
+  font-size: 0.98rem;
+  line-height: 1.72;
   color: var(--nieve-fuerte);
 }
 
-.resena__cargo {
-  display: block;
-  margin-top: 0.1rem;
-  font-size: 0.8rem;
-  line-height: 1.45;
+.resena__autor {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: var(--esp-4);
+  border-top: 1px solid var(--borde-oscuro);
+}
+
+.resena__autor strong {
+  font-size: 0.94rem;
+}
+
+.resena__autor span {
+  font-size: 0.82rem;
   color: var(--nieve-suave);
 }
 
-.avatar {
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  width: var(--toque);
-  height: var(--toque);
-  font-size: 0.85rem;
-  font-weight: 700;
-  /* #081C3A sobre Guava Pink #F4727E → 6.09:1 ✓. El color va como background-color
-     sólido y el degradado sólo lo matiza: si el degradado no se pinta (modo de
-     colores forzados, impresión), el contraste de las iniciales se mantiene. */
-  color: var(--sapphire-deep);
-  background-color: var(--guava);
-  background-image: linear-gradient(135deg, var(--guava-hover), var(--guava));
-  border-radius: 50%;
-}
-
-.puntos {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.puntos__punto {
-  display: grid;
-  place-items: center;
-  width: var(--toque);
-  height: var(--toque);
-  border-radius: 50%;
-  text-decoration: none;
-}
-
-.puntos__punto::before {
-  content: "";
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: rgba(148, 163, 184, 0.55);
-  transition: background-color var(--transicion), transform var(--transicion);
-}
-
-.puntos__punto:hover::before,
-.puntos__punto:focus-visible::before {
-  background: var(--guava);
-  transform: scale(1.4);
-}
-
-.puntos__punto:active::before {
-  transform: scale(1.1);
-  transition: transform var(--transicion-pulso);
-}
-
 .nota-ficticia {
-  margin-top: var(--esp-5);
+  margin-top: var(--esp-6);
   font-size: 0.8rem;
-  text-align: center;
   color: var(--nieve-suave);
 }
 
 
 /* ==========================================================================
-   12. CONTACTO — alerta :target y formulario
+   CONTACTO
    ========================================================================== */
 
 .contacto__reja {
@@ -1487,24 +909,22 @@ details[open] > .tarjeta__cuerpo {
   margin-top: var(--esp-6);
 }
 
-.contacto__datos li {
-  display: grid;
-  gap: 0.15rem;
+.contacto__datos div {
   padding-left: var(--esp-4);
-  border-left: 2px solid var(--borde-fuerte);
+  border-left: 2px solid var(--sapphire);
 }
 
-.contacto__datos strong {
-  font-size: 0.9rem;
+.contacto__datos dt {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--tinta-fuerte);
 }
 
-.contacto__datos span {
-  font-size: 0.85rem;
-  line-height: 1.5;
+.contacto__datos dd {
+  margin-top: 0.15rem;
+  font-size: 0.88rem;
   color: var(--tinta-media);
 }
-
-/* --- Alerta de éxito simulada (se revela con :target) -------------------- */
 
 .alerta-exito {
   display: none;
@@ -1512,66 +932,50 @@ details[open] > .tarjeta__cuerpo {
 
 .alerta-exito:target {
   position: relative;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--esp-4);
-  align-items: start;
+  display: block;
   margin-bottom: var(--esp-5);
-  padding: var(--esp-5);
-  padding-right: 3.5rem;
-  color: var(--color-exito);
-  background: var(--superficie-exito);
-  border: 1px solid rgba(15, 76, 158, 0.28);
-  border-left: 4px solid var(--color-exito);
+  padding: var(--esp-4) 3.25rem var(--esp-4) var(--esp-5);
+  background: var(--exito-fondo);
+  border: 1px solid var(--borde-fuerte);
+  border-left: 4px solid var(--sapphire);
   border-radius: var(--radio-md);
-  animation: aparecer 260ms var(--curva-fluida);
 }
 
 .alerta-exito strong {
   display: block;
-  color: var(--color-exito-texto);
+  font-size: 0.94rem;
 }
 
 .alerta-exito p {
-  margin-top: 0.3rem;
+  margin-top: 0.25rem;
   font-size: 0.86rem;
-  line-height: 1.6;
-  color: var(--color-exito-texto);
+  color: var(--tinta-media);
 }
 
 .alerta-exito__cerrar {
   position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
+  top: 0.55rem;
+  right: 0.55rem;
   display: grid;
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  color: var(--color-exito-texto);
+  color: var(--tinta-fuerte);
   border-radius: 50%;
-  transition: background-color var(--transicion);
 }
 
 .alerta-exito__cerrar:hover {
   background: rgba(15, 76, 158, 0.12);
 }
 
-/* --- Formulario ---------------------------------------------------------- */
-
 .formulario {
   display: grid;
   gap: var(--esp-5);
   padding: clamp(1.35rem, 3.5vw, 2rem);
-  background: var(--superficie-tarjeta);
+  background: var(--frost-elevated);
   border: 1px solid var(--borde);
   border-radius: var(--radio-lg);
-  box-shadow: var(--sombra-md);
-}
-
-.formulario__titulo {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--tinta-fuerte);
+  box-shadow: var(--sombra-sm);
 }
 
 .campo {
@@ -1586,7 +990,7 @@ details[open] > .tarjeta__cuerpo {
 }
 
 .campo__req {
-  color: var(--color-error);
+  color: var(--guava-ink);
 }
 
 .campo__control {
@@ -1595,20 +999,19 @@ details[open] > .tarjeta__cuerpo {
   padding: 0.7rem 0.9rem;
   font-size: 0.95rem;
   color: var(--tinta-fuerte);
-  background: var(--superficie-tarjeta);
+  background: var(--frost-elevated);
   border: 1px solid var(--borde-fuerte);
   border-radius: var(--radio-sm);
   transition: border-color var(--transicion), box-shadow var(--transicion);
 }
 
 .campo__control--area {
-  min-height: 8rem;
-  line-height: 1.65;
+  min-height: 7.5rem;
+  line-height: 1.6;
   resize: vertical;
 }
 
 .campo__control::placeholder {
-  /* 6.0:1 sobre blanco — el placeholder también es texto */
   color: var(--tinta-suave);
 }
 
@@ -1621,123 +1024,77 @@ details[open] > .tarjeta__cuerpo {
   box-shadow: 0 0 0 3px rgba(15, 76, 158, 0.16);
 }
 
-/* Realimentación de error sin JavaScript: :user-invalid sólo marca el campo
-   una vez la persona ha interactuado con él, nunca al cargar la página. */
 .campo__control:user-invalid {
-  border-color: var(--color-error);
-  background: var(--superficie-error);
+  border-color: var(--guava-ink);
+  background: var(--error-fondo);
 }
 
 .campo__control:user-invalid + .campo__ayuda {
-  color: var(--color-error);
+  color: var(--guava-ink);
   font-weight: 500;
 }
 
 .campo__ayuda {
   font-size: 0.8rem;
-  line-height: 1.55;
-  color: var(--tinta-media);
-}
-
-.formulario__nota {
-  font-size: 0.8rem;
-  line-height: 1.6;
   color: var(--tinta-suave);
 }
 
 
 /* ==========================================================================
-   13. PIE DE PÁGINA
+   PIE DE PÁGINA
    ========================================================================== */
 
 .pie {
-  padding-top: var(--esp-10);
+  padding-top: var(--esp-9);
   padding-bottom: var(--esp-6);
   border-top: 1px solid var(--borde-oscuro);
 }
 
 .pie__reja {
   display: grid;
-  gap: var(--esp-8);
-}
-
-.marca--pie .marca__icono {
-  width: 2rem;
-  height: 2rem;
+  gap: var(--esp-7);
 }
 
 .pie__lema {
   max-width: 38ch;
-  margin-top: var(--esp-4);
+  margin-top: var(--esp-3);
   font-size: 0.9rem;
-  line-height: 1.7;
+  line-height: 1.65;
   color: var(--nieve-suave);
 }
 
 .pie__titulo {
-  margin-bottom: var(--esp-4);
-  font-size: 0.78rem;
+  margin-bottom: var(--esp-3);
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--color-acento);
+  color: var(--nieve-media);
 }
 
 .pie__lista {
   display: grid;
   gap: 0.15rem;
-  margin: 0;
-  /* Compensa el padding que da área táctil a los enlaces */
-  margin-left: -0.5rem;
+  margin-left: -0.45rem;
 }
 
-/* inline-block + padding: eleva el destino de pulsación de 17px a 30px de alto,
-   por encima del mínimo de 24x24 de WCAG 2.5.8 */
 .pie__lista a {
   display: inline-block;
   justify-self: start;
-  padding: 0.35rem 0.5rem;
+  padding: 0.35rem 0.45rem;
   font-size: 0.9rem;
   color: var(--nieve-media);
   text-decoration: none;
   border-radius: var(--radio-sm);
+  transition: color var(--transicion), background-color var(--transicion);
 }
 
 .pie__lista a:hover {
-  color: var(--color-acento);
-  background: var(--velo-claro);
-  text-decoration: underline;
-}
-
-.pie__aviso summary {
-  padding-block: 0.35rem;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--nieve-media);
-  cursor: pointer;
-}
-
-.pie__aviso[open] summary {
-  color: var(--color-acento);
-}
-
-.pie__aviso p {
-  margin-top: 0.7rem;
-  font-size: 0.83rem;
-  line-height: 1.7;
-  color: var(--nieve-suave);
-}
-
-.pie__mini {
-  margin-top: var(--esp-4);
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: var(--nieve-suave);
+  color: var(--frost);
+  background: rgba(238, 243, 248, 0.08);
 }
 
 .pie__base {
-  display: grid;
-  gap: 0.4rem;
   margin-top: var(--esp-8);
   padding-top: var(--esp-5);
   font-size: 0.82rem;
@@ -1747,16 +1104,14 @@ details[open] > .tarjeta__cuerpo {
 
 
 /* ==========================================================================
-   14. FOCO VISIBLE Y PREFERENCIAS DEL USUARIO
+   FOCO Y PREFERENCIAS DE ACCESIBILIDAD
    ========================================================================== */
 
-/* Reserva para navegadores sin :focus-visible … */
 :focus {
   outline: 3px solid var(--anillo);
   outline-offset: 3px;
 }
 
-/* … y comportamiento moderno: sólo se dibuja en navegación por teclado */
 :focus:not(:focus-visible) {
   outline: none;
 }
@@ -1766,20 +1121,12 @@ details[open] > .tarjeta__cuerpo {
   outline-offset: 3px;
 }
 
-/* El input del menú es invisible: su anillo lo pinta .nav__boton (§05) */
 .nav__estado:focus,
 .nav__estado:focus-visible {
   outline: none;
 }
 
-/* El carril de testimonios es enfocable para permitir scroll con el teclado */
-.carril:focus-visible {
-  outline-offset: 6px;
-}
-
-/* Respeto por quien pide menos movimiento */
 @media (prefers-reduced-motion: reduce) {
-
   html {
     scroll-behavior: auto;
   }
@@ -1793,115 +1140,60 @@ details[open] > .tarjeta__cuerpo {
     scroll-behavior: auto !important;
   }
 
-  .carril {
-    scroll-behavior: auto;
-  }
-
   .boton:hover,
   .boton:active,
-  .tarjeta:hover,
-  .tarjeta__resumen:active,
   .modal__cerrar:active {
     transform: none;
   }
-
-  .modal:target .modal__panel {
-    animation: none;
-  }
 }
 
-/* Superficies sólidas para quien reduce la transparencia */
 @media (prefers-reduced-transparency: reduce) {
-
   .cabecera,
   .nav {
-    background: var(--sapphire-deep);
+    background: var(--frost);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 
   .modal__fondo {
-    background: rgba(5, 19, 41, 0.92);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-
-  .resena {
-    background: #102A52;
+    background: rgba(8, 28, 58, 0.88);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }
 
-/* Refuerzo de bordes para quien pide más contraste */
 @media (prefers-contrast: more) {
-
   .cabecera,
   .nav {
-    background: var(--sapphire-deep);
+    background: var(--frost);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 
-  .tarjeta,
+  .captura__marco,
+  .prueba,
   .formulario,
-  .campo__control,
-  .pilares__item,
-  .resena {
+  .campo__control {
     border-color: var(--tinta-fuerte);
   }
 
-  .seccion--oscura .resena {
+  .resena {
     background: #0D254A;
     border-color: var(--nieve-fuerte);
   }
 
   .campo__ayuda,
-  .formulario__nota {
+  .captura__pie {
     color: var(--tinta-fuerte);
   }
 }
 
 
 /* ==========================================================================
-   15. MEDIA QUERIES — estrategia Mobile-First
-   Todo lo anterior describe la vista estrecha. Estos tres saltos sólo añaden
-   lo que el ancho extra permite.
+   MEDIA QUERIES — Mobile-First (768px / 1024px)
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   ≥ 480px — móviles en horizontal y phablets
-   -------------------------------------------------------------------------- */
-@media (min-width: 480px) {
-
-  .pilares {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .contacto__datos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .resena {
-    flex-basis: min(80%, 26rem);
-  }
-
-  .pie__reja {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pie__marca {
-    grid-column: 1 / -1;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   ≥ 768px — tabletas. Aquí el menú deja de ser desplegable.
-   Los selectores duplicados igualan la especificidad de las reglas del
-   checkbox-hack (§05), que de otro modo seguirían ganando.
-   -------------------------------------------------------------------------- */
 @media (min-width: 768px) {
-
   .nav__estado,
   .nav__boton,
   .nav__fondo,
@@ -1918,128 +1210,44 @@ details[open] > .tarjeta__cuerpo {
     background: none;
     border-bottom: 0;
     box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .nav__lista {
     display: flex;
     align-items: center;
-    gap: 0.1rem;
+    gap: 0.2rem;
     padding: 0;
   }
 
   .nav__enlace {
-    padding: 0.5rem 0.8rem;
+    padding: 0.45rem 0.8rem;
   }
 
-  .nav__enlace[aria-current="page"]::after {
-    margin-top: 0.2rem;
-  }
-
-  .sobre__reja,
-  .contacto__reja {
+  .pruebas,
+  .resenas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--esp-8);
-    align-items: center;
-  }
-
-  .contacto__reja {
-    align-items: start;
-  }
-
-  .pilares {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .contacto__datos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .tarjetas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Con dos columnas y tres tarjetas, la última ocupa la fila completa */
-  .tarjeta:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .tarjeta:last-child .tarjeta__resumen {
-    max-width: 48rem;
-  }
-
-  .resena {
-    flex-basis: min(56%, 27rem);
-  }
-
-  .pie__base {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--esp-5);
+  .pie__reja {
+    grid-template-columns: 1.5fr 1fr 1fr;
   }
 }
 
-/* --------------------------------------------------------------------------
-   ≥ 1024px — escritorio
-   -------------------------------------------------------------------------- */
 @media (min-width: 1024px) {
-
-  .seccion {
-    padding-block: var(--esp-11);
-  }
-
-  .hero__reja {
-    grid-template-columns: 1.04fr 0.96fr;
+  .declaracion {
+    grid-template-columns: 1fr 1fr;
     gap: var(--esp-9);
     align-items: center;
   }
 
-  .sobre__reja {
-    grid-template-columns: 1.12fr 0.88fr;
-    gap: var(--esp-10);
-    /* La columna de texto es mucho más alta que la ilustración: en lugar de
-       centrarla y dejar dos huecos, se ancla arriba y acompaña la lectura. */
-    align-items: start;
-  }
-
-  .sobre__arte {
-    align-self: stretch;
-  }
-
-  .glaciar {
-    position: sticky;
-    top: calc(var(--alto-cabecera) + 2rem);
-  }
-
   .contacto__reja {
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: 0.92fr 1.08fr;
     gap: var(--esp-10);
-  }
-
-  .tarjetas {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .tarjeta:last-child {
-    grid-column: auto;
-  }
-
-  .tarjeta:last-child .tarjeta__resumen {
-    max-width: none;
-  }
-
-  /* Dos testimonios por vista: deja el encaje al inicio bien definido y da
-     más aire a citas largas */
-  .resena {
-    flex-basis: min(46%, 30rem);
-  }
-
-  .pie__reja {
-    grid-template-columns: 1.6fr 1fr 1fr 1.25fr;
-    gap: var(--esp-6);
-  }
-
-  .pie__marca {
-    grid-column: auto;
   }
 }
