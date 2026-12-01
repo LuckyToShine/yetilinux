@@ -92,19 +92,21 @@ label {
   /* Paleta central */
   --sapphire: #0F4C9E;         /* 7.38:1 sobre #EEF3F8 · 8.24:1 sobre #FFFFFF */
   --sapphire-hover: #0B3A7A;   /* 9.90:1 sobre #EEF3F8 */
-  --sapphire-deep: #081C3A;    /* 15.20:1 sobre #EEF3F8 · 6.10:1 sobre #F4727E */
+  --sapphire-deep: #081C3A;    /* 15.20:1 sobre #EEF3F8 */
   --sapphire-code: #051329;
   --frost: #EEF3F8;
   --frost-elevated: #FFFFFF;
   --frost-sunk: #E2EAF2;
-  --guava: #F4727E;            /* CTA focal con tinta #081C3A (6.10:1) */
-  --guava-hover: #F78A94;      /* 7.29:1 con tinta #081C3A */
+  --guava: #F4727E;            /* CTA focal con tinta #020A17 (7.27:1 AAA) */
+  --guava-hover: #F78A94;      /* 8.69:1 AAA con tinta #020A17 */
   --guava-ink: #B82D42;        /* 5.39:1 sobre #EEF3F8 · 6.01:1 sobre #FFFFFF */
 
   /* Tinta sobre claro (#EEF3F8 / #FFFFFF) */
   --tinta-fuerte: var(--sapphire-deep);
-  --tinta-media: #2F4666;      /* 8.59:1 sobre #EEF3F8 */
-  --tinta-suave: #4C6280;      /* 5.59:1 sobre #EEF3F8 */
+  --tinta-cta: #020A17;        /* 7.27:1 AAA sobre #F4727E */
+  --tinta-media: #2F4666;      /* 8.59:1 sobre #EEF3F8 · 9.59:1 sobre #FFFFFF */
+  --tinta-suave: #4C6280;      /* 5.59:1 sobre #EEF3F8 · 6.24:1 sobre #FFFFFF */
+  --tinta-placeholder: #677C99; /* 4.23:1 sobre #FFFFFF: distinto al texto escrito */
 
   /* Tinta sobre oscuro (#081C3A) */
   --nieve-fuerte: var(--frost);
@@ -261,6 +263,11 @@ code {
   color: var(--nieve-fuerte);
 }
 
+.seccion--oscura code {
+  background: rgba(238, 243, 248, 0.12);
+  color: var(--nieve-fuerte);
+}
+
 .seccion__encabezado {
   max-width: 62ch;
 }
@@ -276,6 +283,10 @@ code {
   font-size: var(--txt-lead);
   line-height: 1.65;
   color: var(--tinta-media);
+}
+
+.seccion__entradilla--clara {
+  color: var(--nieve-media);
 }
 
 .eyebrow {
@@ -519,10 +530,11 @@ code {
   transition: transform var(--pulso);
 }
 
-/* CTA focal único: Guava Pink #F4727E con tinta #081C3A (6.10:1 ✓) */
+/* CTA focal único: Guava Pink #F4727E con tinta #020A17 (7.27:1 AAA ✓) */
 .boton--cta {
-  color: var(--sapphire-deep);
+  color: var(--tinta-cta);
   background: var(--guava);
+  border: 1px solid rgba(2, 10, 23, 0.12);
   box-shadow: 0 12px 28px -12px rgba(244, 114, 126, 0.72),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
@@ -531,14 +543,26 @@ code {
   background: var(--guava-hover);
 }
 
+.boton--cta:focus-visible {
+  outline: 3px solid var(--sapphire-deep);
+  outline-offset: 3px;
+}
+
 .boton--primario {
   color: var(--frost);
   background: var(--sapphire);
-  box-shadow: 0 10px 24px -12px rgba(15, 76, 158, 0.75);
+  border: 1px solid var(--sapphire-hover);
+  box-shadow: 0 10px 24px -12px rgba(15, 76, 158, 0.78),
+    inset 0 1px 0 rgba(238, 243, 248, 0.18);
 }
 
 .boton--primario:hover {
   background: var(--sapphire-hover);
+}
+
+.boton--primario:focus-visible {
+  outline: 3px solid var(--sapphire-deep);
+  outline-offset: 3px;
 }
 
 .boton--bloque {
@@ -586,7 +610,7 @@ code {
 
 .captura__marco {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--frost-sunk);
   border: 1px solid var(--borde-fuerte);
@@ -598,6 +622,7 @@ code {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: bottom center;
   font-size: 0.9rem;
   color: var(--tinta-media);
 }
@@ -787,6 +812,10 @@ code {
   border-top: 1px solid var(--borde);
 }
 
+.declaracion > * {
+  min-width: 0;
+}
+
 .declaracion__titulo {
   font-size: clamp(1.35rem, 1.05rem + 1.2vw, 1.75rem);
   font-weight: 800;
@@ -794,6 +823,8 @@ code {
 }
 
 .codigo {
+  min-width: 0;
+  max-width: 100%;
   overflow: hidden;
   background: var(--sapphire-code);
   border: 1px solid rgba(15, 76, 158, 0.35);
@@ -815,6 +846,7 @@ code {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   font-family: var(--fuente-mono);
+  font-variant-numeric: tabular-nums;
   font-size: clamp(0.74rem, 0.65rem + 0.35vw, 0.84rem);
   line-height: 1.75;
   color: var(--frost);
@@ -844,52 +876,60 @@ code {
 
 
 /* ==========================================================================
-   TESTIMONIOS
+   COMPARATIVA OPERATIVA (#comparativa)
    ========================================================================== */
 
-.resenas {
+.comparativa {
   display: grid;
-  gap: var(--esp-5);
+  gap: var(--esp-4);
   margin-top: var(--esp-8);
 }
 
-.resena {
+.comparativa__cabecera {
+  display: none;
+}
+
+.comparativa__fila {
   display: grid;
-  gap: var(--esp-5);
-  align-content: space-between;
-  padding: var(--esp-6);
+  gap: var(--esp-4);
+  padding: var(--esp-5);
   background: rgba(238, 243, 248, 0.05);
   border: 1px solid var(--borde-oscuro);
   border-top-color: var(--borde-especular);
   border-radius: var(--radio-lg);
 }
 
-.resena__cita p {
-  font-size: 0.98rem;
-  line-height: 1.72;
+.comparativa__criterio {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--nieve-fuerte);
 }
 
-.resena__autor {
-  display: grid;
-  gap: 0.15rem;
-  padding-top: var(--esp-4);
-  border-top: 1px solid var(--borde-oscuro);
-}
-
-.resena__autor strong {
-  font-size: 0.94rem;
-}
-
-.resena__autor span {
-  font-size: 0.82rem;
+.comparativa__etiqueta {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   color: var(--nieve-suave);
 }
 
-.nota-ficticia {
-  margin-top: var(--esp-6);
-  font-size: 0.8rem;
+.comparativa__despues .comparativa__etiqueta {
+  color: var(--guava);
+}
+
+.comparativa__antes p {
+  font-size: 0.92rem;
+  line-height: 1.65;
   color: var(--nieve-suave);
+}
+
+.comparativa__despues p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--nieve-fuerte);
 }
 
 
@@ -970,8 +1010,8 @@ code {
 
 .formulario {
   display: grid;
-  gap: var(--esp-5);
-  padding: clamp(1.35rem, 3.5vw, 2rem);
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
   background: var(--frost-elevated);
   border: 1px solid var(--borde);
   border-radius: var(--radio-lg);
@@ -980,12 +1020,13 @@ code {
 
 .campo {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .campo__etiqueta {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
+  letter-spacing: -0.005em;
   color: var(--tinta-fuerte);
 }
 
@@ -1002,7 +1043,8 @@ code {
   background: var(--frost-elevated);
   border: 1px solid var(--borde-fuerte);
   border-radius: var(--radio-sm);
-  transition: border-color var(--transicion), box-shadow var(--transicion);
+  transition: border-color var(--transicion), box-shadow var(--transicion),
+    background-color var(--transicion);
 }
 
 .campo__control--area {
@@ -1012,16 +1054,18 @@ code {
 }
 
 .campo__control::placeholder {
-  color: var(--tinta-suave);
+  color: var(--tinta-placeholder);
+  opacity: 1;
 }
 
 .campo__control:hover {
   border-color: var(--sapphire);
 }
 
-.campo__control:focus {
+.campo__control:focus-visible {
+  outline: none;
   border-color: var(--sapphire);
-  box-shadow: 0 0 0 3px rgba(15, 76, 158, 0.16);
+  box-shadow: 0 0 0 3px rgba(15, 76, 158, 0.2);
 }
 
 .campo__control:user-invalid {
@@ -1177,7 +1221,7 @@ code {
     border-color: var(--tinta-fuerte);
   }
 
-  .resena {
+  .comparativa__fila {
     background: #0D254A;
     border-color: var(--nieve-fuerte);
   }
@@ -1225,9 +1269,54 @@ code {
     padding: 0.45rem 0.8rem;
   }
 
-  .pruebas,
-  .resenas {
+  .pruebas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .comparativa {
+    gap: 0;
+    overflow: hidden;
+    background: rgba(238, 243, 248, 0.04);
+    border: 1px solid var(--borde-oscuro);
+    border-top-color: var(--borde-especular);
+    border-radius: var(--radio-lg);
+  }
+
+  .comparativa__cabecera {
+    display: grid;
+    grid-template-columns: 0.85fr 1.1fr 1.15fr;
+    gap: var(--esp-6);
+    padding: var(--esp-4) var(--esp-6);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--nieve-media);
+    background: rgba(238, 243, 248, 0.06);
+    border-bottom: 1px solid var(--borde-oscuro);
+  }
+
+  .comparativa__cabecera span:last-child {
+    color: var(--guava);
+  }
+
+  .comparativa__fila {
+    grid-template-columns: 0.85fr 1.1fr 1.15fr;
+    gap: var(--esp-6);
+    align-items: start;
+    padding: var(--esp-5) var(--esp-6);
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--borde-oscuro);
+    border-radius: 0;
+  }
+
+  .comparativa__fila:first-of-type {
+    border-top: 0;
+  }
+
+  .comparativa__etiqueta {
+    display: none;
   }
 
   .contacto__datos {

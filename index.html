@@ -63,7 +63,7 @@
         <ul class="nav__lista">
           <li><a class="nav__enlace" href="#inicio" aria-current="page">Inicio</a></li>
           <li><a class="nav__enlace" href="#arquitectura">Arquitectura</a></li>
-          <li><a class="nav__enlace" href="#testimonios">Testimonios</a></li>
+          <li><a class="nav__enlace" href="#comparativa">Comparativa</a></li>
           <li><a class="nav__enlace" href="#contacto">Contacto</a></li>
         </ul>
       </nav>
@@ -99,9 +99,9 @@
       <div class="contenedor">
         <figure class="captura">
           <div class="captura__marco">
-            <img class="captura__imagen" src="assets/yeti-kde-desktop.webp" width="1600" height="1000"
-              loading="eager" decoding="async"
-              alt="Escritorio KDE Plasma 6 de Yeti Linux en un equipo de laboratorio escolar, con barra de tareas inferior, aplicaciones STEM y entorno limpio listo para clase.">
+            <img class="captura__imagen" src="assets/yeti-kde-desktop.webp" width="1920" height="1080"
+              fetchpriority="high" decoding="async"
+              alt="Escritorio KDE Plasma 6 de Yeti Linux en un equipo de laboratorio escolar, con barra de tareas inferior, lanzador de aplicaciones STEM y entorno limpio listo para clase.">
           </div>
           <figcaption class="captura__pie">
             Escritorio KDE Plasma&nbsp;6 sobre Wayland · imagen ISO x86_64 de 2,4&nbsp;GB.
@@ -224,68 +224,88 @@
       </div>
     </section>
 
-    <!-- TESTIMONIOS -->
-    <section class="seccion seccion--oscura" id="testimonios" aria-labelledby="testimonios-titulo">
+    <!-- COMPARATIVA OPERATIVA: 30 EQUIPOS -->
+    <section class="seccion seccion--oscura" id="comparativa" aria-labelledby="comparativa-titulo">
       <div class="contenedor">
 
         <div class="seccion__encabezado">
-          <p class="eyebrow eyebrow--claro">Testimonios</p>
-          <h2 class="seccion__titulo" id="testimonios-titulo">
-            En palabras de quienes gestionan el aula
+          <p class="eyebrow eyebrow--claro">Comparativa · Laboratorio de 30 equipos</p>
+          <h2 class="seccion__titulo" id="comparativa-titulo">
+            Antes y después de migrar a Yeti Linux
           </h2>
+          <p class="seccion__entradilla seccion__entradilla--clara">
+            Impacto operativo al sustituir Windows Education e imágenes clonadas por NixOS declarativo y KDE Plasma&nbsp;6.
+          </p>
         </div>
 
-        <div class="resenas">
-          <figure class="resena">
-            <blockquote class="resena__cita">
-              <p>
-                Migramos cuarenta y dos equipos en una tarde. Calamares particionó y aplicamos la misma declaración en todas las máquinas. Antes pasábamos los viernes restaurando imágenes; hoy no restauramos nada.
-              </p>
-            </blockquote>
-            <figcaption class="resena__autor">
-              <strong>Mariana Solís</strong>
-              <span>Coordinadora de TI · Colegio Técnico Valle Alto</span>
-            </figcaption>
-          </figure>
+        <div class="comparativa" role="region" aria-label="Comparativa entre laboratorio tradicional y Yeti Linux">
+          <div class="comparativa__cabecera" aria-hidden="true">
+            <span>Operación</span>
+            <span>Laboratorio tradicional (Windows Education / imágenes)</span>
+            <span>Laboratorio con Yeti Linux (NixOS + KDE Plasma&nbsp;6)</span>
+          </div>
 
-          <figure class="resena">
-            <blockquote class="resena__cita">
-              <p>
-                KDE Plasma&nbsp;6 fue la sorpresa: el alumnado se orientó en diez minutos porque la barra de tareas, el menú y los archivos están donde esperan. Nadie preguntó por Windows tras el segundo día.
-              </p>
-            </blockquote>
-            <figcaption class="resena__autor">
-              <strong>Rubén Aguilar</strong>
-              <span>Docente de Informática · Escuela Secundaria N.º 12</span>
-            </figcaption>
-          </figure>
+          <article class="comparativa__fila">
+            <h3 class="comparativa__criterio">Limpieza de sesión</h3>
+            <div class="comparativa__antes">
+              <span class="comparativa__etiqueta">Antes · Tradicional</span>
+              <p>Restauración periódica de imágenes o agentes residentes; archivos y contraseñas pueden persistir entre turnos.</p>
+            </div>
+            <div class="comparativa__despues">
+              <span class="comparativa__etiqueta">Después · Yeti Linux</span>
+              <p><code>/home</code> montado en RAM (<code>tmpfs</code>). Al apagar desaparecen descargas, historial y sesiones sin scripts.</p>
+            </div>
+          </article>
 
-          <figure class="resena">
-            <blockquote class="resena__cita">
-              <p>
-                Montar la sesión en RAM resolvió años de contraseñas olvidadas en el navegador del laboratorio. Al reiniciar, el equipo no recuerda nada: privacidad y tranquilidad en la misma decisión técnica.
-              </p>
-            </blockquote>
-            <figcaption class="resena__autor">
-              <strong>Claudia Ferreiro</strong>
-              <span>Directora de Tecnología · Instituto Politécnico Norte</span>
-            </figcaption>
-          </figure>
+          <article class="comparativa__fila">
+            <h3 class="comparativa__criterio">Despliegue de software</h3>
+            <div class="comparativa__antes">
+              <span class="comparativa__etiqueta">Antes · Tradicional</span>
+              <p>Instalación equipo por equipo o reclonado de discos cada vez que una asignatura añade una herramienta.</p>
+            </div>
+            <div class="comparativa__despues">
+              <span class="comparativa__etiqueta">Después · Yeti Linux</span>
+              <p>Una línea en <code>configuration.nix</code> versionado en Git; los 30 equipos convergen al mismo estado reproducible.</p>
+            </div>
+          </article>
 
-          <figure class="resena">
-            <blockquote class="resena__cita">
-              <p>
-                Necesito Python con las mismas bibliotecas en los treinta puestos de Física. Pedí una línea en la configuración y el lunes estaba en todos. Las prácticas dan el mismo resultado en cualquier equipo.
-              </p>
-            </blockquote>
-            <figcaption class="resena__autor">
-              <strong>Iván Restrepo</strong>
-              <span>Docente de Física · Liceo Bicentenario Andes</span>
-            </figcaption>
-          </figure>
+          <article class="comparativa__fila">
+            <h3 class="comparativa__criterio">Aislamiento de privilegios</h3>
+            <div class="comparativa__antes">
+              <span class="comparativa__etiqueta">Antes · Tradicional</span>
+              <p>Políticas de grupo extensas o reglas complejas difíciles de auditar frente a modificaciones del alumnado.</p>
+            </div>
+            <div class="comparativa__despues">
+              <span class="comparativa__etiqueta">Después · Yeti Linux</span>
+              <p>Raíz en solo lectura y <code>doas</code> con cinco reglas auditables; sin ruta de escritura hacia el sistema base.</p>
+            </div>
+          </article>
+
+          <article class="comparativa__fila">
+            <h3 class="comparativa__criterio">Desgaste de SSD y hardware</h3>
+            <div class="comparativa__antes">
+              <span class="comparativa__etiqueta">Antes · Tradicional</span>
+              <p>Escrituras constantes de temporales, actualizaciones en segundo plano y reclonados reducen la vida del disco.</p>
+            </div>
+            <div class="comparativa__despues">
+              <span class="comparativa__etiqueta">Después · Yeti Linux</span>
+              <p>Actividad de clase en memoria RAM y KDE Plasma&nbsp;6 sobre Wayland con huella contenida en hardware escolar.</p>
+            </div>
+          </article>
+
+          <article class="comparativa__fila">
+            <h3 class="comparativa__criterio">Recuperación tras fallo</h3>
+            <div class="comparativa__antes">
+              <span class="comparativa__etiqueta">Antes · Tradicional</span>
+              <p>Diagnóstico manual o reinstalación completa cuando una actualización rompe una dependencia o controlador.</p>
+            </div>
+            <div class="comparativa__despues">
+              <span class="comparativa__etiqueta">Después · Yeti Linux</span>
+              <p>Reversión atómica desde el menú de arranque a la generación anterior verificada en cuestión de segundos.</p>
+            </div>
+          </article>
         </div>
 
-        <p class="nota-ficticia">Testimonios ficticios de demostración.</p>
       </div>
     </section>
 
@@ -386,7 +406,7 @@
         <ul class="pie__lista">
           <li><a href="#inicio">Inicio</a></li>
           <li><a href="#arquitectura">Arquitectura</a></li>
-          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#comparativa">Comparativa</a></li>
           <li><a href="#contacto">Contacto</a></li>
           <li><a href="#descargar">Descargar beta</a></li>
         </ul>
