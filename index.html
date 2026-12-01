@@ -5,10 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Yeti Linux — Sistema operativo inmutable para laboratorios escolares</title>
+  <title>Yeti Linux: computadoras escolares que siempre arrancan limpias</title>
 
   <meta name="description"
-    content="Yeti Linux es un sistema operativo educativo inmutable basado en NixOS y KDE Plasma 6 para laboratorios escolares: sesiones efímeras en RAM, blindaje con doas y suite STEM preinstalada.">
+    content="Yeti Linux es un sistema operativo gratuito para laboratorios de cómputo escolares. Al apagar cada equipo se borran los archivos temporales y las cuentas abiertas, y los programas de clase siempre quedan listos.">
   <meta name="author" content="Proyecto Yeti Linux">
   <meta name="theme-color" content="#EEF3F8">
   <link rel="canonical" href="https://yetilinux.example/">
@@ -17,13 +17,13 @@
   <meta property="og:site_name" content="Yeti Linux">
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://yetilinux.example/">
-  <meta property="og:title" content="Yeti Linux — Sistema operativo inmutable para laboratorios escolares">
+  <meta property="og:title" content="Yeti Linux: computadoras escolares que siempre arrancan limpias">
   <meta property="og:description"
-    content="Alternativa inmutable a Windows Education basada en NixOS y KDE Plasma 6. Sesiones efímeras en RAM y despliegue reproducible para aulas.">
+    content="Sistema gratuito para laboratorios escolares basado en NixOS y KDE Plasma. Cada equipo se limpia solo al apagar y trae los programas de clase listos.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Yeti Linux — Sistema operativo inmutable para laboratorios escolares">
+  <meta name="twitter:title" content="Yeti Linux: computadoras escolares que siempre arrancan limpias">
   <meta name="twitter:description"
-    content="Alternativa inmutable a Windows Education para laboratorios escolares, basada en NixOS y KDE Plasma 6.">
+    content="Sistema gratuito para laboratorios escolares que siempre arrancan limpios y ordenados.">
 
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 1.5 36.5 8.4V21c0 8.9-7 14.7-16.5 17.5C10.5 35.7 3.5 29.9 3.5 21V8.4z' fill='%230F4C9E'/%3E%3Cpath d='M9 28.5 15.4 17.8a1 1 0 0 1 1.7 0l2.6 4.4 3.3-6.6a1 1 0 0 1 1.8 0L31 28.5z' fill='%23EEF3F8'/%3E%3Ccircle cx='20' cy='9.6' r='2' fill='%23F4727E'/%3E%3C/svg%3E">
@@ -62,7 +62,7 @@
       <nav class="nav" aria-label="Navegación principal">
         <ul class="nav__lista">
           <li><a class="nav__enlace" href="#inicio" aria-current="page">Inicio</a></li>
-          <li><a class="nav__enlace" href="#arquitectura">Arquitectura</a></li>
+          <li><a class="nav__enlace" href="#arquitectura">Cómo funciona</a></li>
           <li><a class="nav__enlace" href="#comparativa">Comparativa</a></li>
           <li><a class="nav__enlace" href="#contacto">Contacto</a></li>
         </ul>
@@ -77,12 +77,11 @@
     <section class="hero" id="inicio" aria-labelledby="hero-titulo">
       <div class="contenedor hero__cabecera">
         <h1 class="hero__titulo" id="hero-titulo">
-          Linux inmutable para laboratorios escolares
+          Computadoras escolares que siempre arrancan limpias
         </h1>
 
         <p class="hero__descripcion">
-          Basado en NixOS y KDE Plasma&nbsp;6. Cada equipo del aula arranca idéntico al primer día:
-          sesiones efímeras en RAM, blindaje con <code>doas</code> y suite STEM preinstalada.
+          Yeti Linux es un sistema gratuito para laboratorios de cómputo escolares. Al apagar cada computadora se borran los archivos temporales y las cuentas abiertas, así que el siguiente grupo encuentra el equipo limpio y con sus programas listos.
         </p>
 
         <p class="hero__acciones">
@@ -101,10 +100,10 @@
           <div class="captura__marco">
             <img class="captura__imagen" src="assets/yeti-kde-desktop.webp" width="1920" height="1080"
               fetchpriority="high" decoding="async"
-              alt="Escritorio KDE Plasma 6 de Yeti Linux en un equipo de laboratorio escolar, con barra de tareas inferior, lanzador de aplicaciones STEM y entorno limpio listo para clase.">
+              alt="Escritorio de Yeti Linux basado en KDE Plasma con barra de tareas inferior, menú de aplicaciones escolares y pantalla limpia lista para clase.">
           </div>
           <figcaption class="captura__pie">
-            Escritorio KDE Plasma&nbsp;6 sobre Wayland · imagen ISO x86_64 de 2,4&nbsp;GB.
+            Escritorio de Yeti Linux (basado en KDE Plasma). El menú, la barra de tareas y las carpetas funcionan de forma parecida a Windows. Archivo de instalación: 2.4&nbsp;GB.
           </figcaption>
         </figure>
       </div>
@@ -115,22 +114,22 @@
       <a class="modal__fondo" href="#inicio" tabindex="-1" aria-hidden="true"></a>
 
       <div class="modal__panel" tabindex="-1">
-        <p class="eyebrow">Beta 0.9 · x86_64 · UEFI y BIOS · 2,4&nbsp;GB</p>
+        <p class="eyebrow">Versión Beta 0.9 · Archivo de 2.4&nbsp;GB</p>
         <h2 class="modal__titulo" id="modal-titulo">Descargar Yeti Linux Beta</h2>
 
         <p class="modal__intro">
-          Una sola imagen ISO para arranque en vivo o instalación desatendida en todo el laboratorio:
+          Un solo archivo para probar el sistema desde una memoria USB o instalarlo en todo el salón:
         </p>
 
         <ul class="lista-check">
-          <li><strong>Calamares (~3 min):</strong> particionado guiado y despliegue idéntico por equipo.</li>
-          <li><strong>KDE Plasma&nbsp;6 sobre Wayland:</strong> familiar para el alumnado y acelerado por hardware.</li>
-          <li><strong><code>doas</code> en lugar de <code>sudo</code>:</strong> cinco reglas auditables sin escalada accidental.</li>
-          <li><strong><code>/home</code> en RAM (<code>tmpfs</code>):</strong> descargas, historial y sesiones se borran al reiniciar.</li>
+          <li><strong>Instalación guiada (~3 minutos):</strong> pasos claros para dejar cada computadora igual en poco tiempo.</li>
+          <li><strong>Escritorio familiar (KDE Plasma):</strong> barra de tareas, menú y carpetas muy parecidos a Windows.</li>
+          <li><strong>Protegido para el aula:</strong> solo el personal de la escuela puede modificar el sistema o instalar programas.</li>
+          <li><strong>Limpieza automática al apagar:</strong> descargas, historial y sesiones abiertas desaparecen entre clases.</li>
         </ul>
 
         <p class="modal__aviso">
-          Prototipo de demostración: la descarga directa del archivo ISO y las sumas SHA-256 se publicarán con el lanzamiento estable.
+          Esta página es una muestra de prueba: el enlace directo de descarga se publicará con la versión final.
         </p>
 
         <p class="modal__acciones">
@@ -146,59 +145,59 @@
       </div>
     </div>
 
-    <!-- ARQUITECTURA Y PRUEBAS CONCRETAS -->
+    <!-- CÓMO FUNCIONA -->
     <section class="seccion seccion--blanca" id="arquitectura" aria-labelledby="arquitectura-titulo">
       <div class="contenedor">
 
         <div class="seccion__encabezado">
-          <p class="eyebrow">Arquitectura</p>
+          <p class="eyebrow">Cómo funciona</p>
           <h2 class="seccion__titulo" id="arquitectura-titulo">
-            Diseñado para administrar aulas, no para repararlas
+            Un laboratorio que se mantiene ordenado solo
           </h2>
           <p class="seccion__entradilla">
-            Cuatro garantías técnicas que eliminan la restauración manual de imágenes y sustituyen Windows Education sin fricción.
+            Estas cuatro funciones ahorran horas de mantenimiento y evitan que una computadora se vuelva lenta o se desconfigure entre clases.
           </p>
         </div>
 
         <div class="pruebas">
           <article class="prueba">
-            <h3 class="prueba__titulo">Builds reproducibles con NixOS</h3>
+            <h3 class="prueba__titulo">Todas las computadoras iguales</h3>
             <p class="prueba__texto">
-              Sistema raíz en solo lectura reconstruido desde un archivo versionado en Git. Cada actualización crea una generación con reversión atómica desde el arranque.
+              Todo el salón usa la misma configuración guardada en un solo archivo. Si una actualización falla, el equipo regresa a la versión anterior desde el menú de inicio en unos segundos.
             </p>
           </article>
 
           <article class="prueba">
-            <h3 class="prueba__titulo">Reinicio limpio en RAM (<code>tmpfs</code>)</h3>
+            <h3 class="prueba__titulo">Se limpia solo al apagar</h3>
             <p class="prueba__texto">
-              El directorio personal vive en memoria RAM. Descargas, historial y contraseñas desaparecen al apagar, sin scripts de limpieza y reduciendo el desgaste de SSD.
+              Los archivos descargados, el historial del navegador y las contraseñas guardadas se borran automáticamente al apagar el equipo. Así nadie entra por accidente a la cuenta de otro alumno y el disco duro dura más.
             </p>
           </article>
 
           <article class="prueba">
-            <h3 class="prueba__titulo">Aislamiento con <code>doas</code></h3>
+            <h3 class="prueba__titulo">Protegido contra cambios accidentales</h3>
             <p class="prueba__texto">
-              Reemplaza <code>sudo</code> por cinco reglas legibles. El alumnado trabaja con libertad en su sesión, pero sin ninguna ruta hacia la configuración del sistema base.
+              Los alumnos pueden usar todos sus programas con normalidad, pero no pueden borrar herramientas de clase ni desconfigurar el sistema. Solo el personal de la escuela tiene permiso para hacer cambios.
             </p>
           </article>
 
           <article class="prueba">
-            <h3 class="prueba__titulo">Suite STEM lista en ~3&nbsp;min</h3>
+            <h3 class="prueba__titulo">Programas de clase listos en unos minutos</h3>
             <p class="prueba__texto">
-              VS Code, Python (<code>numpy</code>, <code>pandas</code>, <code>matplotlib</code>), LibreOffice, GeoGebra, Scratch y QGIS disponibles con la misma versión en cada puesto.
+              Al terminar la instalación (unos 3 minutos por equipo), cada computadora ya incluye LibreOffice, GeoGebra, Scratch, QGIS, Python y VS Code con las mismas versiones para todo el grupo.
             </p>
           </article>
         </div>
 
         <div class="declaracion">
           <div class="declaracion__texto">
-            <p class="eyebrow">Configuración declarativa</p>
-            <h3 class="declaracion__titulo">Un solo archivo para treinta o doscientos equipos</h3>
+            <p class="eyebrow">Para el encargado de cómputo</p>
+            <h3 class="declaracion__titulo">Un solo archivo para 30 o 200 computadoras</h3>
             <p class="parrafo">
-              En lugar de clonar discos o atender tickets por máquina, el equipo de TI declara paquetes, permisos y escritorio en un único archivo. Si una asignatura necesita una biblioteca nueva, se añade una línea y todo el laboratorio converge al mismo estado.
+              Cuando un profesor pide instalar un programa nuevo, el encargado solo agrega una línea en este archivo y el cambio se aplica a todo el salón. Ya no hace falta recorrer el laboratorio instalando máquina por máquina.
             </p>
             <p class="parrafo">
-              El hardware modesto rinde más al operar la sesión sobre RAM y ejecutar KDE Plasma&nbsp;6 sobre Wayland con huella contenida.
+              Además, como el sistema es ligero y trabaja en memoria, las computadoras viejas o sencillas responden rápido durante toda la clase.
             </p>
           </div>
 
@@ -224,84 +223,84 @@
       </div>
     </section>
 
-    <!-- COMPARATIVA OPERATIVA: 30 EQUIPOS -->
+    <!-- COMPARATIVA: SALÓN DE 30 EQUIPOS -->
     <section class="seccion seccion--oscura" id="comparativa" aria-labelledby="comparativa-titulo">
       <div class="contenedor">
 
         <div class="seccion__encabezado">
-          <p class="eyebrow eyebrow--claro">Comparativa · Laboratorio de 30 equipos</p>
+          <p class="eyebrow eyebrow--claro">Comparativa · Salón de 30 equipos</p>
           <h2 class="seccion__titulo" id="comparativa-titulo">
-            Antes y después de migrar a Yeti Linux
+            Antes y después de usar Yeti Linux
           </h2>
           <p class="seccion__entradilla seccion__entradilla--clara">
-            Impacto operativo al sustituir Windows Education e imágenes clonadas por NixOS declarativo y KDE Plasma&nbsp;6.
+            Así cambia el trabajo diario cuando una escuela cambia de Windows tradicional a Yeti Linux.
           </p>
         </div>
 
-        <div class="comparativa" role="region" aria-label="Comparativa entre laboratorio tradicional y Yeti Linux">
+        <div class="comparativa" role="region" aria-label="Comparativa entre Windows tradicional y Yeti Linux en un salón de 30 equipos">
           <div class="comparativa__cabecera" aria-hidden="true">
-            <span>Operación</span>
-            <span>Laboratorio tradicional (Windows Education / imágenes)</span>
-            <span>Laboratorio con Yeti Linux (NixOS + KDE Plasma&nbsp;6)</span>
+            <span>Tema</span>
+            <span>Antes</span>
+            <span>Con Yeti Linux</span>
           </div>
 
           <article class="comparativa__fila">
-            <h3 class="comparativa__criterio">Limpieza de sesión</h3>
+            <h3 class="comparativa__criterio">Limpieza entre clases</h3>
             <div class="comparativa__antes">
-              <span class="comparativa__etiqueta">Antes · Tradicional</span>
-              <p>Restauración periódica de imágenes o agentes residentes; archivos y contraseñas pueden persistir entre turnos.</p>
+              <span class="comparativa__etiqueta">Antes</span>
+              <p>Hay que restaurar computadoras cada semana. Muchas veces quedan archivos viejos y cuentas abiertas de otros alumnos.</p>
             </div>
             <div class="comparativa__despues">
-              <span class="comparativa__etiqueta">Después · Yeti Linux</span>
-              <p><code>/home</code> montado en RAM (<code>tmpfs</code>). Al apagar desaparecen descargas, historial y sesiones sin scripts.</p>
+              <span class="comparativa__etiqueta">Con Yeti Linux</span>
+              <p>Al apagar la computadora se borran descargas, historial y sesiones abiertas. El siguiente grupo siempre recibe el equipo limpio.</p>
             </div>
           </article>
 
           <article class="comparativa__fila">
-            <h3 class="comparativa__criterio">Despliegue de software</h3>
+            <h3 class="comparativa__criterio">Instalar programas nuevos</h3>
             <div class="comparativa__antes">
-              <span class="comparativa__etiqueta">Antes · Tradicional</span>
-              <p>Instalación equipo por equipo o reclonado de discos cada vez que una asignatura añade una herramienta.</p>
+              <span class="comparativa__etiqueta">Antes</span>
+              <p>Si una materia necesita una aplicación nueva, toca instalarla en cada máquina o volver a clonar discos.</p>
             </div>
             <div class="comparativa__despues">
-              <span class="comparativa__etiqueta">Después · Yeti Linux</span>
-              <p>Una línea en <code>configuration.nix</code> versionado en Git; los 30 equipos convergen al mismo estado reproducible.</p>
+              <span class="comparativa__etiqueta">Con Yeti Linux</span>
+              <p>Se añade el programa en un solo archivo y las 30 computadoras se actualizan con exactamente las mismas herramientas.</p>
             </div>
           </article>
 
           <article class="comparativa__fila">
-            <h3 class="comparativa__criterio">Aislamiento de privilegios</h3>
+            <h3 class="comparativa__criterio">Cuidar la configuración</h3>
             <div class="comparativa__antes">
-              <span class="comparativa__etiqueta">Antes · Tradicional</span>
-              <p>Políticas de grupo extensas o reglas complejas difíciles de auditar frente a modificaciones del alumnado.</p>
+              <span class="comparativa__etiqueta">Antes</span>
+              <p>Un alumno puede cambiar ajustes, borrar programas o llenar la computadora de basura por error.</p>
             </div>
             <div class="comparativa__despues">
-              <span class="comparativa__etiqueta">Después · Yeti Linux</span>
-              <p>Raíz en solo lectura y <code>doas</code> con cinco reglas auditables; sin ruta de escritura hacia el sistema base.</p>
+              <span class="comparativa__etiqueta">Con Yeti Linux</span>
+              <p>El sistema queda protegido: los estudiantes trabajan con libertad en sus archivos, pero nadie puede dañar la configuración del equipo.</p>
             </div>
           </article>
 
           <article class="comparativa__fila">
-            <h3 class="comparativa__criterio">Desgaste de SSD y hardware</h3>
+            <h3 class="comparativa__criterio">Equipos con pocos recursos</h3>
             <div class="comparativa__antes">
-              <span class="comparativa__etiqueta">Antes · Tradicional</span>
-              <p>Escrituras constantes de temporales, actualizaciones en segundo plano y reclonados reducen la vida del disco.</p>
+              <span class="comparativa__etiqueta">Antes</span>
+              <p>Las actualizaciones en segundo plano y los archivos acumulados vuelven lentas las computadoras y desgastan el disco.</p>
             </div>
             <div class="comparativa__despues">
-              <span class="comparativa__etiqueta">Después · Yeti Linux</span>
-              <p>Actividad de clase en memoria RAM y KDE Plasma&nbsp;6 sobre Wayland con huella contenida en hardware escolar.</p>
+              <span class="comparativa__etiqueta">Con Yeti Linux</span>
+              <p>El sistema consume pocos recursos y evita escrituras innecesarias en el disco, por lo que funciona fluido incluso en máquinas antiguas.</p>
             </div>
           </article>
 
           <article class="comparativa__fila">
-            <h3 class="comparativa__criterio">Recuperación tras fallo</h3>
+            <h3 class="comparativa__criterio">Cuando algo falla</h3>
             <div class="comparativa__antes">
-              <span class="comparativa__etiqueta">Antes · Tradicional</span>
-              <p>Diagnóstico manual o reinstalación completa cuando una actualización rompe una dependencia o controlador.</p>
+              <span class="comparativa__etiqueta">Antes</span>
+              <p>Una actualización defectuosa obliga a revisar el equipo a mano o formatearlo desde cero.</p>
             </div>
             <div class="comparativa__despues">
-              <span class="comparativa__etiqueta">Después · Yeti Linux</span>
-              <p>Reversión atómica desde el menú de arranque a la generación anterior verificada en cuestión de segundos.</p>
+              <span class="comparativa__etiqueta">Con Yeti Linux</span>
+              <p>Desde la pantalla de encendido se elige la versión anterior que sí funcionaba y la computadora vuelve a arrancar normal.</p>
             </div>
           </article>
         </div>
@@ -315,18 +314,18 @@
 
         <div class="contacto__intro">
           <p class="eyebrow">Contacto</p>
-          <h2 class="seccion__titulo" id="contacto-titulo">Hablemos de tu laboratorio</h2>
+          <h2 class="seccion__titulo" id="contacto-titulo">¿Quieres probarlo en tu escuela?</h2>
           <p class="parrafo">
-            Cuéntanos cuántos equipos tiene el centro, qué software exige el currículo y en qué plazo planean migrar. Te devolvemos una declaración de ejemplo adaptada al aula.
+            Escríbenos cuántas computadoras tiene tu laboratorio, qué programas usan en clase y cuándo planean hacer el cambio. Te enviamos una configuración de ejemplo pensada para tus materias.
           </p>
           <dl class="contacto__datos">
             <div>
-              <dt>Despliegues</dt>
-              <dd>Guías para 10, 50 y 200 equipos</dd>
+              <dt>Guías de instalación</dt>
+              <dd>Para escuelas con 10, 50 o 200 equipos</dd>
             </div>
             <div>
-              <dt>Respuesta</dt>
-              <dd>Dos días hábiles en el canal de centros</dd>
+              <dt>Tiempo de respuesta</dt>
+              <dd>Menos de dos días hábiles</dd>
             </div>
           </dl>
         </div>
@@ -335,8 +334,8 @@
 
           <div class="alerta-exito" id="contacto-gracias" role="status" tabindex="-1">
             <div>
-              <strong>Solicitud registrada (demostración)</strong>
-              <p>Este formulario es estático y no transmite ni almacena datos en ningún servidor.</p>
+              <strong>Mensaje registrado (vista de prueba)</strong>
+              <p>Este formulario es de demostración y no envía ni guarda tus datos en ningún servidor.</p>
             </div>
             <a class="alerta-exito__cerrar" href="#contacto" aria-label="Cerrar confirmación">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
@@ -369,9 +368,9 @@
               </label>
               <textarea class="campo__control campo__control--area" id="mensaje" name="mensaje" rows="4" required
                 aria-required="true" aria-describedby="mensaje-ayuda" minlength="20" maxlength="1000"
-                placeholder="Tenemos 3 laboratorios con 30 equipos y necesitamos Python y GeoGebra…"></textarea>
+                placeholder="Tenemos 2 laboratorios con 30 computadoras y usamos LibreOffice, GeoGebra y Python..."></textarea>
               <p class="campo__ayuda" id="mensaje-ayuda">
-                Mínimo 20 caracteres. Indica número de equipos, hardware y plazo previsto.
+                Escribe al menos 20 caracteres con el número de equipos y los programas que necesitan.
               </p>
             </div>
 
@@ -397,7 +396,7 @@
           <span class="marca__texto">Yeti&nbsp;Linux</span>
         </a>
         <p class="pie__lema">
-          Sistema operativo educativo inmutable basado en NixOS y KDE Plasma&nbsp;6 para laboratorios escolares.
+          Sistema operativo gratuito y fácil de mantener para laboratorios escolares, basado en NixOS y KDE Plasma.
         </p>
       </div>
 
@@ -405,7 +404,7 @@
         <h2 class="pie__titulo">Navegación</h2>
         <ul class="pie__lista">
           <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#arquitectura">Arquitectura</a></li>
+          <li><a href="#arquitectura">Cómo funciona</a></li>
           <li><a href="#comparativa">Comparativa</a></li>
           <li><a href="#contacto">Contacto</a></li>
           <li><a href="#descargar">Descargar beta</a></li>
@@ -441,7 +440,7 @@
     </div>
 
     <div class="contenedor pie__base">
-      <p>&copy; 2026 Proyecto Yeti Linux · Publicado bajo licencia libre.</p>
+      <p>2026 Proyecto Yeti Linux. Software libre.</p>
     </div>
   </footer>
 
