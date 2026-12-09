@@ -64,6 +64,8 @@
           <li><a class="nav__enlace" href="#inicio" aria-current="page">Inicio</a></li>
           <li><a class="nav__enlace" href="#arquitectura">Cómo funciona</a></li>
           <li><a class="nav__enlace" href="#comparativa">Comparativa</a></li>
+          <li><a class="nav__enlace" href="#quienes-somos">Quiénes somos</a></li>
+          <li><a class="nav__enlace" href="#blog">Blog</a></li>
           <li><a class="nav__enlace" href="#contacto">Contacto</a></li>
         </ul>
       </nav>
@@ -308,6 +310,80 @@
       </div>
     </section>
 
+    <!-- QUIÉNES SOMOS -->
+    <section class="seccion" id="quienes-somos" aria-labelledby="quienes-somos-titulo">
+      <div class="contenedor">
+
+        <div class="seccion__encabezado">
+          <p class="eyebrow">Quiénes somos</p>
+          <h2 class="seccion__titulo" id="quienes-somos-titulo">Somos el equipo BETA</h2>
+          <p class="seccion__entradilla">
+            Ofrecemos Yeti Linux gratis a las escuelas y les damos soporte.
+          </p>
+          <p class="parrafo">
+            Lo hacemos porque muchas escuelas gastan en licencias y en mantenimiento para sus laboratorios de cómputo.
+          </p>
+        </div>
+
+        <div class="equipo">
+          <h3 class="prueba__titulo">Integrantes</h3>
+          <ul class="equipo__lista">
+            <li>Erick Saúl Ramos Ríos</li>
+            <li>Alejandro Mercado Silva</li>
+            <li>Jonathan Ortiz Ponce de León</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section class="seccion seccion--blanca" id="blog" aria-labelledby="blog-titulo">
+      <div class="contenedor">
+
+        <div class="seccion__encabezado">
+          <p class="eyebrow">Blog</p>
+          <h2 class="seccion__titulo" id="blog-titulo">Notas del equipo BETA</h2>
+          <p class="seccion__entradilla">
+            Por qué empezamos el proyecto y qué aprendimos al hacer este sitio.
+          </p>
+        </div>
+
+        <div class="entradas">
+          <article class="entrada">
+            <h3 class="prueba__titulo">Por qué hicimos Yeti Linux</h3>
+            <p class="parrafo">
+              Escogimos los laboratorios de cómputo escolares porque muchas escuelas gastan en licencias y en mantenimiento. Yeti Linux es gratis, así que la escuela no paga licencias por usarlo, y el soporte lo damos nosotros, el equipo BETA.
+            </p>
+            <p class="parrafo">
+              Para el mantenimiento, cada computadora borra al apagarse las descargas, el historial y las sesiones abiertas, y todo el salón usa la misma configuración guardada en un solo archivo. Cuando un maestro pide un programa nuevo, el encargado de cómputo lo agrega una vez y llega a todas las máquinas.
+            </p>
+          </article>
+
+          <article class="entrada">
+            <h3 class="prueba__titulo">Cómo escogimos las palabras clave y cómo nos ayudó Gemini</h3>
+            <p class="parrafo">
+              Escogimos seis palabras clave: "computadoras escolares", "arrancan limpias", "sistema operativo gratuito", "laboratorios de cómputo escolares", "NixOS" y "KDE Plasma". Están en el título de la página y en la descripción que leen los buscadores. Al principio el título decía "sistema operativo educativo inmutable". Lo cambiamos, junto con los demás textos del sitio, para que directores y maestros lo entiendan fácilmente.
+            </p>
+            <p class="parrafo">
+              Para el SEO usamos Gemini. Con él redactamos el título, las etiquetas meta y la descripción del sitio. Después cambiamos los términos técnicos por palabras sencillas, las que sí buscan las escuelas.
+            </p>
+          </article>
+
+          <article class="entrada">
+            <h3 class="prueba__titulo">Lo que aprendimos al hacer el sitio solo con HTML y CSS</h3>
+            <p class="parrafo">
+              El reto fue armar el sitio solo con HTML y CSS, sin JavaScript. Por eso la ventana de descarga y el menú del celular funcionan solo con CSS. La ventana se abre con el selector <code>:target</code> cuando la dirección termina en <code>#descargar</code>. El menú se abre y se cierra con una casilla invisible que está encima del botón.
+            </p>
+            <p class="parrafo">
+              El prototipo todavía tiene pendientes. El formulario de contacto y la descarga son de prueba y falta conectarlos a los reales. También falta corregir los enlaces de las etiquetas meta, que apuntan a una dirección de ejemplo, y agregar una sección de preguntas frecuentes. Este blog era otra de las secciones que faltaban.
+            </p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
     <!-- CONTACTO -->
     <section class="seccion" id="contacto" aria-labelledby="contacto-titulo">
       <div class="contenedor contacto__reja">
@@ -406,6 +482,8 @@
           <li><a href="#inicio">Inicio</a></li>
           <li><a href="#arquitectura">Cómo funciona</a></li>
           <li><a href="#comparativa">Comparativa</a></li>
+          <li><a href="#quienes-somos">Quiénes somos</a></li>
+          <li><a href="#blog">Blog</a></li>
           <li><a href="#contacto">Contacto</a></li>
           <li><a href="#descargar">Descargar beta</a></li>
         </ul>

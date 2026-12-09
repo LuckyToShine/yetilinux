@@ -1340,3 +1340,44 @@ code {
     gap: var(--esp-10);
   }
 }
+
+
+/* ==========================================================================
+   QUIÉNES SOMOS Y BLOG
+   ========================================================================== */
+
+.equipo {
+  margin-top: var(--esp-7);
+}
+
+.equipo__lista {
+  display: grid;
+  gap: var(--esp-3);
+  margin-top: var(--esp-4);
+}
+
+.equipo__lista li {
+  padding-left: var(--esp-4);
+  font-weight: 600;
+  color: var(--tinta-fuerte);
+  border-left: 2px solid var(--sapphire);
+}
+
+.entradas {
+  display: grid;
+  gap: var(--esp-7);
+  margin-top: var(--esp-8);
+}
+
+.entrada + .entrada {
+  padding-top: var(--esp-7);
+  border-top: 1px solid var(--borde);
+}
+
+/* Con 6 enlaces, el menú de escritorio no cabe en una línea por enlace entre 768 y 1023 px */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav__enlace {
+    padding-inline: var(--esp-2);
+    white-space: nowrap;
+  }
+}
