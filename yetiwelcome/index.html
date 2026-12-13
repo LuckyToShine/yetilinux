@@ -5,12 +5,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Bienvenida: la primera ventana de Yeti Linux</title>
+  <title>Bienvenida (yetiwelcome) · Yeti Linux</title>
 
   <meta name="description"
-    content="Bienvenida es la ventana que se abre al iniciar sesión en Yeti Linux. Explica a alumnos y maestros cómo funciona la computadora del salón, dónde pedir ayuda y dónde leer más.">
+    content="Bienvenida es la ventana que se abre al iniciar sesión en Yeti Linux. En cinco pantallas explica cómo guardar el trabajo, dónde están los programas de clase y a quién pedir ayuda.">
   <meta name="author" content="Proyecto Yeti Linux">
   <meta name="theme-color" content="#EEF3F8">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yeti Linux">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Bienvenida (yetiwelcome) · Yeti Linux">
+  <meta property="og:description"
+    content="Bienvenida es la ventana que se abre al iniciar sesión en Yeti Linux. En cinco pantallas explica cómo guardar el trabajo, dónde están los programas de clase y a quién pedir ayuda.">
 
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 1.5 36.5 8.4V21c0 8.9-7 14.7-16.5 17.5C10.5 35.7 3.5 29.9 3.5 21V8.4z' fill='%230F4C9E'/%3E%3Cpath d='M9 28.5 15.4 17.8a1 1 0 0 1 1.7 0l2.6 4.4 3.3-6.6a1 1 0 0 1 1.8 0L31 28.5z' fill='%23EEF3F8'/%3E%3Ccircle cx='20' cy='9.6' r='2' fill='%23F4727E'/%3E%3C/svg%3E">
@@ -30,7 +37,7 @@
   <header class="cabecera">
     <div class="contenedor cabecera__fila">
 
-      <a class="marca" href="../index.html#inicio">
+      <a class="marca" href="../index.html">
         <svg class="marca__icono" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true" focusable="false">
           <path d="M20 1.5 36.5 8.4V21c0 8.9-7 14.7-16.5 17.5C10.5 35.7 3.5 29.9 3.5 21V8.4z" fill="#0F4C9E" />
           <path d="M9 28.5 15.4 17.8a1 1 0 0 1 1.7 0l2.6 4.4 3.3-6.6a1 1 0 0 1 1.8 0L31 28.5z" fill="#EEF3F8" />
@@ -50,7 +57,7 @@
         <ul class="nav__lista">
           <li><a class="nav__enlace" href="../index.html#inicio">Inicio</a></li>
           <li><a class="nav__enlace" href="../index.html#arquitectura">Cómo funciona</a></li>
-          <li><a class="nav__enlace" href="../index.html#herramientas">Herramientas</a></li>
+          <li><a class="nav__enlace" href="../index.html#herramientas" aria-current="true">Herramientas</a></li>
           <li><a class="nav__enlace" href="../index.html#comparativa">Comparativa</a></li>
           <li><a class="nav__enlace" href="../index.html#quienes-somos">Quiénes somos</a></li>
           <li><a class="nav__enlace" href="../index.html#blog">Blog</a></li>
@@ -63,130 +70,241 @@
 
   <main id="contenido">
 
-    <!-- PORTADA DE LA HERRAMIENTA -->
-    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
-      <div class="contenedor hero__cabecera">
-        <p class="eyebrow">Herramientas de Yeti Linux</p>
-        <h1 class="hero__titulo" id="hero-titulo">Bienvenida</h1>
-
-        <p class="hero__descripcion">
-          Es la ventana que aparece al iniciar sesión en cada computadora del salón. Explica a alumnos y maestros cómo usar su equipo, dónde pedir ayuda y dónde leer más.
-        </p>
-      </div>
-
-      <figure class="ventana">
-        <img class="ventana__imagen" src="../assets/yetiwelcome/1-bienvenida.webp" width="940" height="820"
-          alt="Ventana de Bienvenida con el mensaje «Te damos la bienvenida a Yeti Linux», la versión del sistema y el botón «¡Empecemos!». A la izquierda están las páginas Bienvenida, Primeros pasos, Documentación, Ayuda y Contribuir.">
-        <figcaption class="ventana__pie">La página de inicio muestra la versión instalada y un botón que lleva a Primeros pasos.</figcaption>
-      </figure>
-    </section>
-
-    <!-- QUÉ HAY EN LA VENTANA -->
-    <section class="seccion seccion--blanca" id="paginas" aria-labelledby="paginas-titulo">
+    <section class="ficha" aria-labelledby="ficha-titulo">
       <div class="contenedor">
 
-        <div class="seccion__encabezado">
-          <p class="eyebrow">Qué hay en la ventana</p>
-          <h2 class="seccion__titulo" id="paginas-titulo">Cinco páginas, todas en español</h2>
-          <p class="seccion__entradilla">
-            Las páginas están en la barra de la izquierda. Abajo hay un botón para pasar a inglés y una casilla para que la ventana no salga al iniciar.
-          </p>
-        </div>
+        <nav class="migas" aria-label="Ruta de navegación">
+          <ol class="migas__lista">
+            <li><a href="../index.html#herramientas">Herramientas</a></li>
+            <li aria-current="page">Bienvenida</li>
+          </ol>
+        </nav>
 
-        <div class="pasos">
+        <div class="ficha__cabecera">
+          <svg class="herramienta__icono ficha__icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          </svg>
           <div>
-            <p class="eyebrow">Primeros pasos</p>
-            <h3 class="declaracion__titulo">Lo que conviene saber antes de empezar la clase</h3>
-            <ul class="lista-check">
-              <li>Guardar el trabajo fuera de la computadora, porque al apagar se borra. El botón «Abrir archivos» abre el explorador.</li>
-              <li>Cambiar los colores del escritorio. El tema elegido dura hasta que se apaga el equipo.</li>
-              <li>Abrir la configuración del sistema para ajustar pantalla, sonido, red e idioma.</li>
-              <li>Encontrar los programas de clase: LibreOffice, QGIS, Python y VS Code.</li>
-              <li>Saber quién instala programas nuevos: el encargado de cómputo, desde un solo archivo de configuración.</li>
-            </ul>
+            <h1 class="ficha__titulo" id="ficha-titulo">Bienvenida</h1>
+            <p class="ficha__comando"><code>yetiwelcome</code> · para alumnos y maestros</p>
           </div>
         </div>
 
-        <div class="pantallas">
-          <article class="prueba pantalla">
-            <h3 class="prueba__titulo">Documentación</h3>
-            <p class="prueba__texto">
-              Lleva a la explicación de cómo funciona Yeti Linux, a las notas del equipo BETA, a la guía de KDE Plasma en español y al manual de NixOS, que está en inglés.
-            </p>
-            <img class="pantalla__imagen" src="../assets/yetiwelcome/3-documentacion.webp" width="940" height="820" loading="lazy"
-              alt="Página Documentación con cuatro enlaces: Cómo funciona Yeti Linux, Notas del equipo BETA, Guía de KDE Plasma y Manual de NixOS.">
-          </article>
+        <p class="ficha__entradilla">
+          La ventana que se abre al iniciar sesión en Yeti Linux. En cinco pantallas explica cómo guardar el trabajo antes de apagar, dónde están los programas de clase y a quién pedir ayuda.
+        </p>
 
-          <article class="prueba pantalla">
-            <h3 class="prueba__titulo">Ayuda</h3>
-            <p class="prueba__texto">
-              Pide a los alumnos que consulten primero a su maestro o al encargado. Si el problema sigue, da el contacto del equipo BETA, que responde en menos de 2 días hábiles, y el foro de la comunidad de NixOS.
-            </p>
-            <img class="pantalla__imagen" src="../assets/yetiwelcome/4-ayuda.webp" width="940" height="820" loading="lazy"
-              alt="Página Ayuda con los datos del equipo BETA, el foro de la comunidad de NixOS y un consejo para pedir ayuda con información precisa.">
-          </article>
+        <dl class="ficha__datos">
+          <div>
+            <dt>Basada en</dt>
+            <dd>mintwelcome, de Linux Mint</dd>
+          </div>
+          <div>
+            <dt>Hecha con</dt>
+            <dd>Rust y Slint</dd>
+          </div>
+          <div>
+            <dt>Idiomas</dt>
+            <dd>Español e inglés</dd>
+          </div>
+          <div>
+            <dt>Licencia</dt>
+            <dd>GPL 3.0 o posterior</dd>
+          </div>
+        </dl>
 
-          <article class="prueba pantalla">
-            <h3 class="prueba__titulo">Contribuir</h3>
-            <p class="prueba__texto">
-              Enlaza el proyecto en GitHub, donde se puede reportar un error o proponer un cambio.
-            </p>
-            <img class="pantalla__imagen" src="../assets/yetiwelcome/5-contribuir.webp" width="940" height="820" loading="lazy"
-              alt="Página Contribuir con el enlace al proyecto Yeti Linux en GitHub.">
-          </article>
-        </div>
+        <p class="ficha__acciones">
+          <a class="boton boton--primario" href="https://github.com/LuckyToShine/yetiwelcome" target="_blank" rel="noopener noreferrer">
+            Ver el código en GitHub<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+          </a>
+        </p>
 
       </div>
     </section>
 
-    <!-- PARA EL ENCARGADO -->
-    <section class="seccion" id="encargado" aria-labelledby="encargado-titulo">
+    <section class="seccion seccion--blanca" aria-labelledby="pantallas-titulo">
       <div class="contenedor">
 
         <div class="seccion__encabezado">
-          <p class="eyebrow">Para el encargado de cómputo</p>
-          <h2 class="seccion__titulo" id="encargado-titulo">Cómo se comporta en el laboratorio</h2>
+          <p class="eyebrow">Recorrido</p>
+          <h2 class="seccion__titulo" id="pantallas-titulo">
+            Las cinco pantallas
+          </h2>
+          <p class="seccion__entradilla">
+            Así se ve en español, el idioma con el que abre. Cada pantalla se elige desde la barra de la izquierda.
+          </p>
+        </div>
+
+        <ol class="recorrido">
+          <li class="pantalla">
+            <div class="pantalla__texto">
+              <p class="pantalla__numero">Pantalla 1 de 5</p>
+              <h3 class="pantalla__titulo">Bienvenida</h3>
+              <p class="pantalla__desc">Muestra la versión del sistema y el botón «¡Empecemos!», que lleva a Primeros pasos.</p>
+              <p class="pantalla__nota">La versión sale del propio equipo. Esta captura se tomó en una computadora de desarrollo con NixOS.</p>
+            </div>
+            <a class="pantalla__marco" href="../assets/yetiwelcome/1-bienvenida.webp">
+              <img class="pantalla__imagen" src="../assets/yetiwelcome/1-bienvenida.webp" width="940" height="820" fetchpriority="high" decoding="async"
+                alt="Pantalla Bienvenida de yetiwelcome: título «Te damos la bienvenida a Yeti Linux», escudo de Yeti con la versión del sistema, tres párrafos sobre la limpieza al apagar y un botón rosa «¡Empecemos!». Abajo, el cambio de idioma ES y EN y la casilla «Mostrar esta ventana al iniciar».">
+            </a>
+          </li>
+
+          <li class="pantalla">
+            <div class="pantalla__texto">
+              <p class="pantalla__numero">Pantalla 2 de 5</p>
+              <h3 class="pantalla__titulo">Primeros pasos</h3>
+              <p class="pantalla__desc">Cinco tarjetas: guardar el trabajo fuera de la computadora, elegir los colores del escritorio, abrir la configuración, ver los programas de clase y saber cómo el personal instala programas o regresa a una versión anterior.</p>
+            </div>
+            <a class="pantalla__marco" href="../assets/yetiwelcome/2-primeros-pasos.webp">
+              <img class="pantalla__imagen" src="../assets/yetiwelcome/2-primeros-pasos.webp" width="940" height="820" loading="lazy" decoding="async"
+                alt="Pantalla Primeros pasos con cinco tarjetas: «Guarda tu trabajo fuera de la computadora» con el botón Abrir archivos, «Colores del escritorio» con Elegir tema, «Configuración del sistema» con Abrir configuración, «Programas de clase» con LibreOffice, QGIS, Python y VS Code, y «Programas nuevos y actualizaciones».">
+            </a>
+          </li>
+
+          <li class="pantalla">
+            <div class="pantalla__texto">
+              <p class="pantalla__numero">Pantalla 3 de 5</p>
+              <h3 class="pantalla__titulo">Documentación</h3>
+              <p class="pantalla__desc">Cómo funciona Yeti Linux, las notas del equipo BETA, la guía de KDE Plasma y el manual de NixOS para el encargado de cómputo.</p>
+            </div>
+            <a class="pantalla__marco" href="../assets/yetiwelcome/3-documentacion.webp">
+              <img class="pantalla__imagen" src="../assets/yetiwelcome/3-documentacion.webp" width="940" height="820" loading="lazy" decoding="async"
+                alt="Pantalla Documentación con cuatro tarjetas y sus botones: Cómo funciona Yeti Linux, Notas del equipo BETA, Guía de KDE Plasma y Manual de NixOS.">
+            </a>
+          </li>
+
+          <li class="pantalla">
+            <div class="pantalla__texto">
+              <p class="pantalla__numero">Pantalla 4 de 5</p>
+              <h3 class="pantalla__titulo">Ayuda</h3>
+              <p class="pantalla__desc">Pide a los alumnos acudir primero a su maestro o al encargado. Después ofrece escribir al equipo BETA o preguntar en el foro de NixOS.</p>
+            </div>
+            <a class="pantalla__marco" href="../assets/yetiwelcome/4-ayuda.webp">
+              <img class="pantalla__imagen" src="../assets/yetiwelcome/4-ayuda.webp" width="940" height="820" loading="lazy" decoding="async"
+                alt="Pantalla Ayuda con un aviso para alumnos y dos tarjetas: Equipo BETA con el botón Escribirnos y Comunidad de NixOS con el botón Abrir el foro.">
+            </a>
+          </li>
+
+          <li class="pantalla">
+            <div class="pantalla__texto">
+              <p class="pantalla__numero">Pantalla 5 de 5</p>
+              <h3 class="pantalla__titulo">Contribuir</h3>
+              <p class="pantalla__desc">El proyecto en GitHub, para reportar errores, mejorar los textos o proponer programas para el salón.</p>
+            </div>
+            <a class="pantalla__marco" href="../assets/yetiwelcome/5-contribuir.webp">
+              <img class="pantalla__imagen" src="../assets/yetiwelcome/5-contribuir.webp" width="940" height="820" loading="lazy" decoding="async"
+                alt="Pantalla Contribuir con una tarjeta «Proyecto en GitHub» y el botón Abrir GitHub.">
+            </a>
+          </li>
+        </ol>
+
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="comportamiento-titulo">
+      <div class="contenedor">
+
+        <div class="seccion__encabezado">
+          <p class="eyebrow">Detalles</p>
+          <h2 class="seccion__titulo" id="comportamiento-titulo">
+            Cómo se comporta en el laboratorio
+          </h2>
         </div>
 
         <div class="pruebas">
-          <article class="prueba prueba--elevada">
-            <h3 class="prueba__titulo">Sale en cada inicio de sesión</h3>
+          <article class="prueba">
+            <h3 class="prueba__titulo">Abre en español</h3>
             <p class="prueba__texto">
-              Si alguien quita la casilla «Mostrar esta ventana al iniciar», deja de salir. Pero las carpetas de los alumnos se borran al apagar, así que en el siguiente arranque vuelve a aparecer. Abierta desde el menú, siempre se muestra.
+              Aunque el sistema esté en otro idioma. El botón ES&nbsp;/&nbsp;EN de abajo a la izquierda cambia a inglés al momento.
             </p>
           </article>
 
-          <article class="prueba prueba--elevada">
-            <h3 class="prueba__titulo">Español primero</h3>
+          <article class="prueba">
+            <h3 class="prueba__titulo">Muestra solo lo que sirve</h3>
             <p class="prueba__texto">
-              Abre en español aunque el sistema esté en otro idioma. El botón ES / EN cambia el idioma al momento, y el comando <code>yetiwelcome --lang en</code> la abre en inglés.
+              Los pasos para elegir el tema y abrir la configuración aparecen solo en el escritorio KDE Plasma, que es el de Yeti Linux.
+            </p>
+          </article>
+
+          <article class="prueba">
+            <h3 class="prueba__titulo">Vuelve en cada arranque</h3>
+            <p class="prueba__texto">
+              Si alguien desmarca «Mostrar esta ventana al iniciar», el aviso se guarda en su carpeta personal. En el laboratorio esa carpeta se borra al apagar, así que la ventana vuelve en la siguiente clase.
+            </p>
+          </article>
+
+          <article class="prueba">
+            <h3 class="prueba__titulo">Desde el menú siempre abre</h3>
+            <p class="prueba__texto">
+              Aunque esté desactivada al inicio, la ventana se abre siempre que alguien la busque en el menú. Sus botones abren el explorador de archivos, la configuración o el navegador.
             </p>
           </article>
         </div>
 
         <div class="declaracion">
           <div class="declaracion__texto">
+            <p class="eyebrow">Para el encargado de cómputo</p>
             <h3 class="declaracion__titulo">Se instala con una línea</h3>
             <p class="parrafo">
-              Basta con agregar el paquete a la lista de programas del archivo de configuración. NixOS se encarga de que la ventana abra al iniciar sesión.
+              Bienvenida es un paquete de Nix. Al agregarlo a la configuración, NixOS también registra su entrada de inicio automático, así que la ventana sale al iniciar sesión sin pasos extra.
             </p>
             <p class="parrafo">
-              Bienvenida es una versión en Rust de la ventana de bienvenida de Linux Mint, hecha con Slint. Es software libre con licencia GPL-3.0 o posterior, y el código está en <a href="https://github.com/LuckyToShine/yetiwelcome" target="_blank" rel="noopener noreferrer">GitHub<span class="solo-lectores"> (se abre en una pestaña nueva)</span></a>.
+              Para probarla sin instalar, <code>nix-shell --run 'cargo run'</code> la abre desde la carpeta del código.
             </p>
           </div>
 
           <figure class="codigo">
             <figcaption class="codigo__ruta">/etc/nixos/configuration.nix</figcaption>
             <pre class="codigo__bloque"><code>environment.systemPackages = [
-  yetiwelcome
+  <span class="tk-com"># Ventana de bienvenida y su inicio automático</span>
+  (import ./yetiwelcome { inherit pkgs; })
 ];</code></pre>
           </figure>
         </div>
 
-        <p class="volver">
-          <a class="boton boton--primario" href="../index.html#herramientas">Ver las otras herramientas</a>
-        </p>
+      </div>
+    </section>
 
+    <section class="seccion seccion--blanca" aria-labelledby="otras-titulo">
+      <div class="contenedor">
+        <h2 class="otras__titulo" id="otras-titulo">Otras herramientas de Yeti Linux</h2>
+        <ul class="otras">
+          <li>
+            <a class="otra" href="../yetinanny/index.html">
+              <svg class="otra__icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M6 6l12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <span class="otra__texto">
+                <span class="otra__nombre">Bloqueador de dominios</span>
+                <span class="otra__desc">Bloquea sitios web en las computadoras del laboratorio.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="otra" href="../yetistick/index.html">
+              <svg class="otra__icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <path d="M8 10V3.5h8V10M6.5 10h11v8a3 3 0 0 1-3 3h-5a3 3 0 0 1-3-3zM10.5 6h.01M13.5 6h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="otra__texto">
+                <span class="otra__nombre">Yeti Stick</span>
+                <span class="otra__desc">Graba memorias USB de arranque y formatea memorias.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="otra" href="../yetiwebapps/index.html">
+              <svg class="otra__icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M3 9h18M6 6.8h.01M8.5 6.8h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <span class="otra__texto">
+                <span class="otra__nombre">Aplicaciones web de Yeti</span>
+                <span class="otra__desc">Convierte sitios web en aplicaciones del menú.</span>
+              </span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -196,11 +314,11 @@
     <div class="contenedor pie__reja">
 
       <div class="pie__marca">
-        <a class="marca marca--clara" href="../index.html#inicio">
+        <a class="marca marca--clara" href="../index.html">
           <svg class="marca__icono" viewBox="0 0 40 40" width="28" height="28" aria-hidden="true" focusable="false">
             <path d="M20 1.5 36.5 8.4V21c0 8.9-7 14.7-16.5 17.5C10.5 35.7 3.5 29.9 3.5 21V8.4z" fill="#0F4C9E" />
-            <path d="M9 28.5 15.4 17.8a1 1 0 0 1 1.7 0l2.6 4.4 3.3-6.6a1 1 0 0 1 1.8 0L31 28.5z" fill="#EEF3F8" />
-            <circle cx="20" cy="9.6" r="2" fill="#F4727E" />
+          <path d="M9 28.5 15.4 17.8a1 1 0 0 1 1.7 0l2.6 4.4 3.3-6.6a1 1 0 0 1 1.8 0L31 28.5z" fill="#EEF3F8" />
+          <circle cx="20" cy="9.6" r="2" fill="#F4727E" />
           </svg>
           <span class="marca__texto">Yeti&nbsp;Linux</span>
         </a>

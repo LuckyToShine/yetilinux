@@ -494,7 +494,8 @@ code {
   background: rgba(15, 76, 158, 0.07);
 }
 
-.nav__enlace[aria-current="page"] {
+.nav__enlace[aria-current="page"],
+.nav__enlace[aria-current="true"] {
   font-weight: 600;
   color: var(--sapphire);
 }
@@ -1462,88 +1463,528 @@ code {
   }
 }
 
+
 /* ==========================================================================
-   PÁGINA DE BIENVENIDA (yetiwelcome/)
+   TARJETAS DE HERRAMIENTAS: ENLACE A SU PÁGINA
    ========================================================================== */
 
-/* Las capturas miden 940 × 820: se muestran completas, sin recorte */
-.ventana {
-  width: min(100% - 2 * var(--esp-5), 36rem);
-  margin: var(--esp-8) auto 0;
+/* El enlace del nombre cubre toda la tarjeta: un solo destino por tarjeta */
+.herramienta {
+  position: relative;
+  transition: border-color var(--transicion), box-shadow var(--transicion),
+    transform var(--transicion);
 }
 
-.ventana__imagen,
-.pantalla__imagen {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--borde);
+.herramienta__enlace {
+  text-decoration: none;
+}
+
+.herramienta__enlace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   border-radius: var(--radio-lg);
-  box-shadow: var(--sombra-md);
 }
 
-.ventana__pie {
-  margin-top: var(--esp-4);
+.herramienta__flecha {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: auto;
+  color: var(--sapphire);
+  transition: transform var(--transicion);
+}
+
+.herramienta:hover {
+  border-color: var(--borde-fuerte);
+  box-shadow: var(--sombra-md);
+  transform: translateY(-2px);
+}
+
+.herramienta:hover .herramienta__flecha {
+  transform: translateX(3px);
+}
+
+.herramienta:has(.herramienta__enlace:focus-visible) {
+  outline: 3px solid var(--anillo);
+  outline-offset: 3px;
+}
+
+.herramienta__enlace:focus-visible {
+  outline: none;
+}
+
+
+/* ==========================================================================
+   PÁGINAS DE HERRAMIENTAS
+   ========================================================================== */
+
+.ficha {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+  padding-bottom: clamp(3.5rem, 8vw, 5.5rem);
+}
+
+.migas__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
   font-size: 0.86rem;
-  text-align: center;
   color: var(--tinta-suave);
 }
 
-.pasos {
-  max-width: 44rem;
-  margin-top: var(--esp-8);
+.migas__lista li + li::before {
+  content: "/";
+  margin-right: 0.35rem;
+  color: var(--tinta-placeholder);
 }
 
-.pantallas {
+.migas__lista a {
+  color: var(--sapphire);
+  font-weight: 500;
+}
+
+.ficha__cabecera {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-5);
+  margin-top: var(--esp-7);
+}
+
+.ficha__icono {
+  width: 4rem;
+  height: 4rem;
+  padding: 0.95rem;
+  border-radius: var(--radio-lg);
+  box-shadow: 0 12px 26px -14px rgba(15, 76, 158, 0.8);
+}
+
+.ficha__titulo {
+  font-size: var(--txt-h1);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.038em;
+}
+
+.ficha__comando {
+  margin-top: var(--esp-2);
+  font-size: 0.95rem;
+  color: var(--tinta-suave);
+}
+
+.ficha__entradilla {
+  max-width: 58ch;
+  margin-top: var(--esp-6);
+  font-size: var(--txt-lead);
+  line-height: 1.65;
+  color: var(--tinta-media);
+}
+
+.ficha__datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--esp-4) var(--esp-6);
+  margin-top: var(--esp-7);
+  padding-top: var(--esp-5);
+  border-top: 1px solid var(--borde);
+}
+
+.ficha__datos dt {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.ficha__datos dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--tinta-fuerte);
+}
+
+.ficha__acciones {
+  margin-top: var(--esp-7);
+}
+
+/* Las tarjetas son blancas sobre fondo Frost y Frost sobre fondo blanco */
+.seccion:not(.seccion--blanca) .prueba,
+.seccion:not(.seccion--blanca) .pregunta {
+  background: var(--frost-elevated);
+}
+
+/* Recorrido por las pantallas de Bienvenida */
+.recorrido {
+  display: grid;
+  gap: clamp(3rem, 8vw, 5.5rem);
+  margin-top: var(--esp-8);
+  padding: 0;
+  list-style: none;
+}
+
+.pantalla {
+  display: grid;
+  gap: var(--esp-5);
+  align-items: center;
+}
+
+.pantalla > * {
+  min-width: 0;
+}
+
+.pantalla__numero {
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--sapphire);
+}
+
+.pantalla__titulo {
+  margin-top: var(--esp-2);
+  font-size: clamp(1.4rem, 1.1rem + 1.1vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.028em;
+}
+
+.pantalla__desc {
+  max-width: 46ch;
+  margin-top: var(--esp-3);
+  line-height: 1.7;
+  color: var(--tinta-media);
+}
+
+.pantalla__nota {
+  max-width: 46ch;
+  margin-top: var(--esp-4);
+  padding-left: var(--esp-4);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--tinta-suave);
+  border-left: 2px solid var(--borde-fuerte);
+}
+
+.pantalla__marco {
+  overflow: hidden;
+  background: var(--frost-sunk);
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-lg);
+}
+
+.pantalla__imagen {
+  width: 100%;
+  height: auto;
+}
+
+/* Pasos numerados */
+.pasos {
+  display: grid;
+  gap: var(--esp-4);
+  margin-top: var(--esp-8);
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.paso {
+  position: relative;
+  padding: var(--esp-6);
+  padding-top: calc(var(--esp-6) + 2.6rem);
+  background: var(--frost);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-lg);
+  counter-increment: paso;
+}
+
+.paso::before {
+  content: counter(paso);
+  position: absolute;
+  top: var(--esp-6);
+  left: var(--esp-6);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--frost);
+  background: var(--sapphire);
+  border-radius: 50%;
+}
+
+.paso__titulo,
+.tarea__titulo {
+  font-size: var(--txt-h3);
+  letter-spacing: -0.015em;
+}
+
+.paso__texto,
+.tarea__texto {
+  margin-top: var(--esp-2);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--tinta-media);
+}
+
+/* Tareas de Yeti Stick: el comando va al pie de cada tarjeta */
+.tareas {
   display: grid;
   gap: var(--esp-5);
   margin-top: var(--esp-8);
 }
 
-.pantalla {
+.tarea {
   display: flex;
   flex-direction: column;
+  padding: var(--esp-6);
+  background: var(--frost);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-lg);
 }
 
-.pantalla__imagen {
-  margin-top: auto;
-  box-shadow: var(--sombra-sm);
-}
-
-.pantalla .prueba__texto {
+.tarea__texto {
   margin-bottom: var(--esp-5);
 }
 
-.prueba--elevada {
+.tarea__comando {
+  margin-top: auto;
+  padding-top: var(--esp-4);
+  font-size: 0.86rem;
+  border-top: 1px solid var(--borde);
+}
+
+/* Aviso destacado y preguntas frecuentes */
+.aviso {
+  max-width: 62ch;
+  margin-top: var(--esp-7);
+  padding: var(--esp-5) var(--esp-6);
+  background: var(--error-fondo);
+  border: 1px solid rgba(184, 45, 66, 0.22);
+  border-left: 4px solid var(--guava-ink);
+  border-radius: var(--radio-md);
+}
+
+.aviso__titulo {
+  font-weight: 700;
+  color: var(--tinta-fuerte);
+}
+
+.aviso__texto {
+  margin-top: var(--esp-2);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--tinta-media);
+}
+
+.preguntas {
+  display: grid;
+  gap: var(--esp-4);
+  margin-top: var(--esp-7);
+}
+
+.pregunta {
+  padding: var(--esp-5) var(--esp-6);
+  background: var(--frost);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-lg);
+}
+
+.pregunta__titulo {
+  font-weight: 700;
+  color: var(--tinta-fuerte);
+}
+
+.pregunta__texto {
+  margin: var(--esp-2) 0 0;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--tinta-media);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.05em 0.4em;
+  font-family: var(--fuente-mono);
+  font-size: 0.82em;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--tinta-fuerte);
+  background: var(--frost-elevated);
+  border: 1px solid var(--borde-fuerte);
+  border-bottom-width: 2px;
+  border-radius: 0.3rem;
+}
+
+.instalar {
+  display: grid;
+  gap: var(--esp-4);
+  max-width: 40rem;
+  margin-top: var(--esp-7);
+}
+
+/* Otras herramientas */
+.otras__titulo {
+  font-size: clamp(1.3rem, 1.05rem + 1vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.otras {
+  display: grid;
+  gap: var(--esp-3);
+  margin-top: var(--esp-5);
+}
+
+.otra {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-4);
+  min-height: 100%;
+  padding: var(--esp-4) var(--esp-5);
+  text-decoration: none;
+  background: var(--frost);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-lg);
+  transition: border-color var(--transicion), box-shadow var(--transicion),
+    transform var(--transicion);
+}
+
+.seccion:not(.seccion--blanca) .otra {
   background: var(--frost-elevated);
 }
 
-.volver {
-  margin-top: var(--esp-8);
-  text-align: center;
+.otra:hover {
+  border-color: var(--borde-fuerte);
+  box-shadow: var(--sombra-sm);
+  transform: translateY(-1px);
 }
 
-.herramienta__enlace {
-  margin-top: var(--esp-4);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--sapphire);
+.otra__icono {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.55rem;
+  color: var(--frost);
+  background: var(--sapphire);
+  border-radius: var(--radio-md);
 }
 
-.herramienta__enlace a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--toque);
+.otra__texto {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.otra__nombre {
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--tinta-fuerte);
+}
+
+.otra__desc {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--tinta-suave);
 }
 
 @media (min-width: 768px) {
-  .pantallas {
+  .pasos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tareas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .otras {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .preguntas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* El texto acompaña a cada captura y cambia de lado en cada fila */
 @media (min-width: 1024px) {
-  .pantallas {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .pantalla {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: var(--esp-9);
   }
+
+  .pantalla:nth-child(even) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  }
+
+  .pantalla:nth-child(even) .pantalla__texto {
+    order: 2;
+  }
+
+  .pasos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .herramienta,
+  .herramienta__flecha,
+  .otra {
+    transition: none;
+  }
+
+  .herramienta:hover,
+  .otra:hover {
+    transform: none;
+  }
+
+  .herramienta:hover .herramienta__flecha {
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .paso,
+  .tarea,
+  .pregunta,
+  .otra,
+  .pantalla__marco {
+    border-color: var(--tinta-fuerte);
+  }
+
+  .ficha__comando,
+  .otra__desc,
+  .pantalla__nota {
+    color: var(--tinta-fuerte);
+  }
+}
+
+/* Cada captura abre a tamaño completo, útil en pantallas angostas */
+.pantalla__marco {
+  display: block;
+  transition: box-shadow var(--transicion), transform var(--transicion);
+}
+
+.pantalla__marco:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pantalla__marco {
+    transition: none;
+  }
+
+  .pantalla__marco:hover {
+    transform: none;
+  }
+}
+
+/* Cuando la declaración sigue directo al encabezado, no necesita su separador */
+.seccion__encabezado + .declaracion {
+  margin-top: var(--esp-8);
+  padding-top: 0;
+  border-top: 0;
 }

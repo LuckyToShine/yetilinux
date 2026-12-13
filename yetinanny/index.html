@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Bloqueador de dominios (yetinanny) · Yeti Linux</title>
+
+  <meta name="description"
+    content="El Bloqueador de dominios de Yeti Linux impide abrir sitios web en las computadoras del laboratorio. El encargado escribe el dominio, aplica el cambio y los alumnos no pueden modificar la lista.">
+  <meta name="author" content="Proyecto Yeti Linux">
+  <meta name="theme-color" content="#EEF3F8">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yeti Linux">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Bloqueador de dominios (yetinanny) · Yeti Linux">
+  <meta property="og:description"
+    content="El Bloqueador de dominios de Yeti Linux impide abrir sitios web en las computadoras del laboratorio. El encargado escribe el dominio, aplica el cambio y los alumnos no pueden modificar la lista.">
+
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 1.5 36.5 8.4V21c0 8.9-7 14.7-16.5 17.5C10.5 35.7 3.5 29.9 3.5 21V8.4z' fill='%230F4C9E'/%3E%3Cpath d='M9 28.5 15.4 17.8a1 1 0 0 1 1.7 0l2.6 4.4 3.3-6.6a1 1 0 0 1 1.8 0L31 28.5z' fill='%23EEF3F8'/%3E%3Ccircle cx='20' cy='9.6' r='2' fill='%23F4727E'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+  <a class="salto-contenido" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+
+      <a class="marca" href="../index.html">
+        <svg class="marca__icono" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true" focusable="false">
+          <path d="M20 1.5 36.5 8.4V21c0 8.9-7 14.7-16.5 17.5C10.5 35.7 3.5 29.9 3.5 21V8.4z" fill="#0F4C9E" />
+          <path d="M9 28.5 15.4 17.8a1 1 0 0 1 1.7 0l2.6 4.4 3.3-6.6a1 1 0 0 1 1.8 0L31 28.5z" fill="#EEF3F8" />
+          <circle cx="20" cy="9.6" r="2" fill="#F4727E" />
+        </svg>
+        <span class="marca__texto">Yeti&nbsp;Linux</span>
+      </a>
+
+      <input class="nav__estado" type="checkbox" id="nav-toggle"
+        aria-label="Abrir o cerrar el menú de navegación">
+      <label class="nav__boton" for="nav-toggle" aria-hidden="true">
+        <span class="nav__barras"></span>
+      </label>
+      <label class="nav__fondo" for="nav-toggle" aria-hidden="true"></label>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <ul class="nav__lista">
+          <li><a class="nav__enlace" href="../index.html#inicio">Inicio</a></li>
+          <li><a class="nav__enlace" href="../index.html#arquitectura">Cómo funciona</a></li>
+          <li><a class="nav__enlace" href="../index.html#herramientas" aria-current="true">Herramientas</a></li>
+          <li><a class="nav__enlace" href="../index.html#comparativa">Comparativa</a></li>
+          <li><a class="nav__enlace" href="../index.html#quienes-somos">Quiénes somos</a></li>
+          <li><a class="nav__enlace" href="../index.html#blog">Blog</a></li>
+          <li><a class="nav__enlace" href="../index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <section class="ficha" aria-labelledby="ficha-titulo">
+      <div class="contenedor">
+
+        <nav class="migas" aria-label="Ruta de navegación">
+          <ol class="migas__lista">
+            <li><a href="../index.html#herramientas">Herramientas</a></li>
+            <li aria-current="page">Bloqueador de dominios</li>
+          </ol>
+        </nav>
+
+        <div class="ficha__cabecera">
+          <svg class="herramienta__icono ficha__icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M6 6l12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <div>
+            <h1 class="ficha__titulo" id="ficha-titulo">Bloqueador de dominios</h1>
+            <p class="ficha__comando"><code>yetinanny</code> · para el encargado de cómputo</p>
+          </div>
+        </div>
+
+        <p class="ficha__entradilla">
+          Impide que una computadora del laboratorio abra ciertos sitios web. Escribes el dominio, aplicas el cambio y los navegadores ya no lo cargan. Los alumnos no pueden modificar la lista.
+        </p>
+
+        <dl class="ficha__datos">
+          <div>
+            <dt>Basado en</dt>
+            <dd>mintnanny 1.6.2, de Linux Mint</dd>
+          </div>
+          <div>
+            <dt>Hecho con</dt>
+            <dd>Rust y Slint</dd>
+          </div>
+          <div>
+            <dt>Idiomas</dt>
+            <dd>Español e inglés</dd>
+          </div>
+          <div>
+            <dt>Licencia</dt>
+            <dd>GPL 3.0 o posterior</dd>
+          </div>
+        </dl>
+
+        <p class="ficha__acciones">
+          <a class="boton boton--primario" href="https://github.com/LuckyToShine/yetinanny" target="_blank" rel="noopener noreferrer">
+            Ver el código en GitHub<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+          </a>
+        </p>
+
+      </div>
+    </section>
+
+    <section class="seccion seccion--blanca" aria-labelledby="uso-titulo">
+      <div class="contenedor">
+
+        <div class="seccion__encabezado">
+          <p class="eyebrow">Cómo se usa</p>
+          <h2 class="seccion__titulo" id="uso-titulo">
+            Bloquear un sitio en cuatro pasos
+          </h2>
+        </div>
+
+        <ol class="pasos">
+          <li class="paso">
+            <h3 class="paso__titulo">Escribe el dominio</h3>
+            <p class="paso__texto">Por ejemplo <code>tiktok.com</code>, y pulsa <strong>Bloquear</strong>. Si escribes <code>www.tiktok.com</code>, se guarda como <code>tiktok.com</code> y se bloquean las dos formas.</p>
+          </li>
+          <li class="paso">
+            <h3 class="paso__titulo">La lista se guarda sola</h3>
+            <p class="paso__texto">El sitio aparece en la lista y arriba sale el aviso «Cambios sin aplicar». Todavía no está bloqueado.</p>
+          </li>
+          <li class="paso">
+            <h3 class="paso__titulo">Aplica el cambio</h3>
+            <p class="paso__texto">Pulsa <strong>Aplicar ahora</strong>. Se abre una terminal que reconstruye el sistema y pide la contraseña del administrador.</p>
+          </li>
+          <li class="paso">
+            <h3 class="paso__titulo">Listo</h3>
+            <p class="paso__texto">Al cerrar la terminal, el bloqueador revisa de nuevo y el aviso desaparece. Para quitar un sitio, pulsa <strong>Desbloquear</strong> y vuelve a aplicar.</p>
+          </li>
+        </ol>
+
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="funciona-titulo">
+      <div class="contenedor">
+
+        <div class="seccion__encabezado">
+          <p class="eyebrow">Por dentro</p>
+          <h2 class="seccion__titulo" id="funciona-titulo">
+            Qué cambia en la computadora
+          </h2>
+        </div>
+
+        <div class="declaracion">
+          <div class="declaracion__texto">
+            <p class="eyebrow">Dos líneas por sitio</p>
+            <h3 class="declaracion__titulo">El sitio apunta a ninguna parte</h3>
+            <p class="parrafo">
+              Al aplicar el cambio, cada dominio de la lista se convierte en dos líneas del archivo <code>/etc/hosts</code>, una para IPv4 y otra para IPv6. El navegador busca el sitio, recibe una dirección vacía y no carga nada.
+            </p>
+            <p class="parrafo">
+              En NixOS ese archivo no se puede editar a mano, porque sale de la configuración. Por eso el bloqueador guarda una lista simple en <code>/var/lib/yetinanny/blocked-domains</code> y un módulo de NixOS la convierte al reconstruir el sistema. Solo los administradores pueden editar la lista, y el módulo ignora cualquier línea que no sea un nombre de dominio.
+            </p>
+          </div>
+
+          <figure class="codigo">
+            <figcaption class="codigo__ruta">/etc/hosts</figcaption>
+            <pre class="codigo__bloque"><code><span class="tk-val">0.0.0.0</span> tiktok.com <span class="tk-com"># yetinanny</span>
+<span class="tk-val">::</span> tiktok.com <span class="tk-com"># yetinanny</span></code></pre>
+          </figure>
+        </div>
+
+        <div class="pruebas">
+          <article class="prueba">
+            <h3 class="prueba__titulo">No detiene todo</h3>
+            <p class="prueba__texto">
+              Un navegador con DNS sobre HTTPS activado busca los sitios por su cuenta y puede saltarse el bloqueo.
+            </p>
+          </article>
+
+          <article class="prueba">
+            <h3 class="prueba__titulo">Necesita reconstruir</h3>
+            <p class="prueba__texto">
+              Un sitio queda bloqueado solo después de <strong>Aplicar ahora</strong>. Mientras tanto, el aviso «Cambios sin aplicar» sigue visible.
+            </p>
+          </article>
+
+          <article class="prueba">
+            <h3 class="prueba__titulo">Solo con canales</h3>
+            <p class="prueba__texto">
+              El módulo lee la lista desde fuera de la configuración. Eso funciona con canales, que es como se arma Yeti Linux, pero no con flakes.
+            </p>
+          </article>
+
+          <article class="prueba">
+            <h3 class="prueba__titulo">Respeta otros programas</h3>
+            <p class="prueba__texto">
+              Solo toca sus propias líneas, las que terminan en <code># yetinanny</code>. Las entradas de otros programas quedan como estaban.
+            </p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="seccion seccion--blanca" aria-labelledby="instalar-titulo">
+      <div class="contenedor">
+
+        <div class="seccion__encabezado">
+          <p class="eyebrow">Para el encargado de cómputo</p>
+          <h2 class="seccion__titulo" id="instalar-titulo">
+            Instalarlo
+          </h2>
+          <p class="seccion__entradilla">
+            Copia la carpeta del bloqueador junto a <code>configuration.nix</code> y agrega su módulo. El módulo también instala la aplicación. Después reconstruye el sistema una vez para crear la carpeta de la lista.
+          </p>
+        </div>
+
+        <div class="instalar">
+          <figure class="codigo">
+            <figcaption class="codigo__ruta">/etc/nixos/configuration.nix</figcaption>
+            <pre class="codigo__bloque"><code>imports = [
+  <span class="tk-com"># Bloqueador de dominios</span>
+  ./yetinanny/nixos-module.nix
+];</code></pre>
+          </figure>
+          <figure class="codigo">
+            <figcaption class="codigo__ruta">Terminal</figcaption>
+            <pre class="codigo__bloque"><code>doas nixos-rebuild switch</code></pre>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="otras-titulo">
+      <div class="contenedor">
+        <h2 class="otras__titulo" id="otras-titulo">Otras herramientas de Yeti Linux</h2>
+        <ul class="otras">
+          <li>
+            <a class="otra" href="../yetiwelcome/index.html">
+              <svg class="otra__icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+              <span class="otra__texto">
+                <span class="otra__nombre">Bienvenida</span>
+                <span class="otra__desc">La pantalla que recibe a cada alumno al iniciar sesión.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="otra" href="../yetistick/index.html">
+              <svg class="otra__icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <path d="M8 10V3.5h8V10M6.5 10h11v8a3 3 0 0 1-3 3h-5a3 3 0 0 1-3-3zM10.5 6h.01M13.5 6h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="otra__texto">
+                <span class="otra__nombre">Yeti Stick</span>
+                <span class="otra__desc">Graba memorias USB de arranque y formatea memorias.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="otra" href="../yetiwebapps/index.html">
+              <svg class="otra__icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M3 9h18M6 6.8h.01M8.5 6.8h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <span class="otra__texto">
+                <span class="otra__nombre">Aplicaciones web de Yeti</span>
+                <span class="otra__desc">Convierte sitios web en aplicaciones del menú.</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie seccion--oscura">
+    <div class="contenedor pie__reja">
+
+      <div class="pie__marca">
+        <a class="marca marca--clara" href="../index.html">
+          <svg class="marca__icono" viewBox="0 0 40 40" width="28" height="28" aria-hidden="true" focusable="false">
+            <path d="M20 1.5 36.5 8.4V21c0 8.9-7 14.7-16.5 17.5C10.5 35.7 3.5 29.9 3.5 21V8.4z" fill="#0F4C9E" />
+          <path d="M9 28.5 15.4 17.8a1 1 0 0 1 1.7 0l2.6 4.4 3.3-6.6a1 1 0 0 1 1.8 0L31 28.5z" fill="#EEF3F8" />
+          <circle cx="20" cy="9.6" r="2" fill="#F4727E" />
+          </svg>
+          <span class="marca__texto">Yeti&nbsp;Linux</span>
+        </a>
+        <p class="pie__lema">
+          Sistema operativo gratuito y fácil de mantener para laboratorios escolares, basado en NixOS y KDE Plasma.
+        </p>
+      </div>
+
+      <nav class="pie__columna" aria-label="Navegación del pie de página">
+        <h2 class="pie__titulo">Navegación</h2>
+        <ul class="pie__lista">
+          <li><a href="../index.html#inicio">Inicio</a></li>
+          <li><a href="../index.html#arquitectura">Cómo funciona</a></li>
+          <li><a href="../index.html#herramientas">Herramientas</a></li>
+          <li><a href="../index.html#comparativa">Comparativa</a></li>
+          <li><a href="../index.html#quienes-somos">Quiénes somos</a></li>
+          <li><a href="../index.html#blog">Blog</a></li>
+          <li><a href="../index.html#contacto">Contacto</a></li>
+          <li><a href="../index.html#descargar">Descargar beta</a></li>
+        </ul>
+      </nav>
+
+      <div class="pie__columna">
+        <h2 class="pie__titulo">Proyecto y ecosistema</h2>
+        <ul class="pie__lista">
+          <li>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+              GitHub<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://nixos.org" target="_blank" rel="noopener noreferrer">
+              NixOS<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://kde.org" target="_blank" rel="noopener noreferrer">
+              KDE<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://calamares.io" target="_blank" rel="noopener noreferrer">
+              Calamares<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="contenedor pie__base">
+      <p>2026 Proyecto Yeti Linux. Software libre.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
