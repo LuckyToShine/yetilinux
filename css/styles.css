@@ -1238,37 +1238,6 @@ code {
    ========================================================================== */
 
 @media (min-width: 768px) {
-  .nav__estado,
-  .nav__boton,
-  .nav__fondo,
-  .nav__estado:checked ~ .nav__fondo {
-    display: none;
-  }
-
-  .nav,
-  .nav__estado:checked ~ .nav {
-    position: static;
-    max-height: none;
-    overflow: visible;
-    visibility: visible;
-    background: none;
-    border-bottom: 0;
-    box-shadow: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-
-  .nav__lista {
-    display: flex;
-    align-items: center;
-    gap: 0.2rem;
-    padding: 0;
-  }
-
-  .nav__enlace {
-    padding: 0.45rem 0.8rem;
-  }
-
   .pruebas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1328,7 +1297,39 @@ code {
   }
 }
 
+/* Con 7 enlaces, el menú completo cabe desde 1024 px; antes se usa el botón de menú */
 @media (min-width: 1024px) {
+  .nav__estado,
+  .nav__boton,
+  .nav__fondo,
+  .nav__estado:checked ~ .nav__fondo {
+    display: none;
+  }
+
+  .nav,
+  .nav__estado:checked ~ .nav {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    visibility: visible;
+    background: none;
+    border-bottom: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .nav__lista {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0;
+  }
+
+  .nav__enlace {
+    padding: 0.45rem 0.8rem;
+  }
+
   .declaracion {
     grid-template-columns: 1fr 1fr;
     gap: var(--esp-9);
@@ -1374,10 +1375,89 @@ code {
   border-top: 1px solid var(--borde);
 }
 
-/* Con 6 enlaces, el menú de escritorio no cabe en una línea por enlace entre 768 y 1023 px */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .nav__enlace {
-    padding-inline: var(--esp-2);
-    white-space: nowrap;
+/* ==========================================================================
+   HERRAMIENTAS PROPIAS
+   ========================================================================== */
+
+.herramientas {
+  display: grid;
+  gap: var(--esp-5);
+  margin-top: var(--esp-8);
+}
+
+.herramienta {
+  display: flex;
+  flex-direction: column;
+  padding: var(--esp-6);
+  background: var(--frost-elevated);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-sm);
+}
+
+.herramienta__cabecera {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-4);
+}
+
+.herramienta__icono {
+  flex: none;
+  width: var(--toque);
+  height: var(--toque);
+  padding: 0.6rem;
+  color: var(--frost);
+  background: var(--sapphire);
+  border-radius: var(--radio-md);
+}
+
+.herramienta__nombre {
+  font-size: var(--txt-h3);
+  letter-spacing: -0.015em;
+}
+
+.herramienta__comando {
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.herramienta__para {
+  margin-top: var(--esp-5);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sapphire);
+}
+
+.herramienta__texto {
+  margin-block: var(--esp-2) var(--esp-4);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--tinta-media);
+}
+
+/* margin-top: auto alinea las notas al fondo de las tarjetas de una misma fila */
+.herramienta__nota {
+  margin-top: auto;
+  padding-top: var(--esp-4);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--tinta-suave);
+  border-top: 1px solid var(--borde);
+}
+
+@media (min-width: 768px) {
+  .herramientas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-contrast: more) {
+  .herramienta {
+    border-color: var(--tinta-fuerte);
+  }
+
+  .herramienta__nota {
+    color: var(--tinta-fuerte);
   }
 }

@@ -63,6 +63,7 @@
         <ul class="nav__lista">
           <li><a class="nav__enlace" href="#inicio" aria-current="page">Inicio</a></li>
           <li><a class="nav__enlace" href="#arquitectura">Cómo funciona</a></li>
+          <li><a class="nav__enlace" href="#herramientas">Herramientas</a></li>
           <li><a class="nav__enlace" href="#comparativa">Comparativa</a></li>
           <li><a class="nav__enlace" href="#quienes-somos">Quiénes somos</a></li>
           <li><a class="nav__enlace" href="#blog">Blog</a></li>
@@ -220,6 +221,106 @@
   services.desktopManager.plasma6.enable = <span class="tk-val">true</span>;
 }</code></pre>
           </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- HERRAMIENTAS PROPIAS -->
+    <section class="seccion" id="herramientas" aria-labelledby="herramientas-titulo">
+      <div class="contenedor">
+
+        <div class="seccion__encabezado">
+          <p class="eyebrow">Herramientas incluidas</p>
+          <h2 class="seccion__titulo" id="herramientas-titulo">
+            Cuatro programas hechos para el laboratorio
+          </h2>
+          <p class="seccion__entradilla">
+            Yeti Linux trae estas herramientas propias. Todas están en español y se abren desde el menú de inicio.
+          </p>
+        </div>
+
+        <div class="herramientas">
+          <article class="herramienta">
+            <div class="herramienta__cabecera">
+              <svg class="herramienta__icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+              <div>
+                <h3 class="herramienta__nombre">Bienvenida</h3>
+                <p class="herramienta__comando"><code>yetiwelcome</code></p>
+              </div>
+            </div>
+            <p class="herramienta__para">Para alumnos y maestros</p>
+            <p class="herramienta__texto">
+              Se abre al iniciar sesión y explica lo básico: guardar el trabajo antes de apagar, dónde están los programas de clase y cómo cambiar el tema del escritorio. También tiene la documentación, los datos para pedir ayuda al equipo BETA y un botón para pasar a inglés.
+            </p>
+            <p class="herramienta__nota">
+              Se puede desactivar al inicio, pero vuelve a salir después de apagar, porque las carpetas de los alumnos se borran.
+            </p>
+          </article>
+
+          <article class="herramienta">
+            <div class="herramienta__cabecera">
+              <svg class="herramienta__icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path d="M6 6l12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <div>
+                <h3 class="herramienta__nombre">Bloqueador de dominios</h3>
+                <p class="herramienta__comando"><code>yetinanny</code></p>
+              </div>
+            </div>
+            <p class="herramienta__para">Para el encargado de cómputo</p>
+            <p class="herramienta__texto">
+              Escribes un sitio, por ejemplo <code>tiktok.com</code>, y esa computadora deja de abrirlo, con o sin <code>www</code>. El cambio se activa con el botón "Aplicar ahora", que pide la contraseña del administrador. Los alumnos no pueden modificar la lista.
+            </p>
+            <p class="herramienta__nota">
+              Un navegador con DNS sobre HTTPS activado puede saltarse el bloqueo.
+            </p>
+          </article>
+
+          <article class="herramienta">
+            <div class="herramienta__cabecera">
+              <svg class="herramienta__icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <path d="M8 10V3.5h8V10M6.5 10h11v8a3 3 0 0 1-3 3h-5a3 3 0 0 1-3-3zM10.5 6h.01M13.5 6h.01" fill="none"
+                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div>
+                <h3 class="herramienta__nombre">Yeti Stick</h3>
+                <p class="herramienta__comando"><code>yetistick</code></p>
+              </div>
+            </div>
+            <p class="herramienta__para">Para el encargado de cómputo</p>
+            <p class="herramienta__texto">
+              Graba una imagen ISO o IMG en una memoria USB, por ejemplo la de Yeti Linux para instalarla en otra computadora. También formatea memorias en FAT32, exFAT, NTFS o EXT4 y revisa que una imagen descargada no esté dañada ni alterada.
+            </p>
+            <p class="herramienta__nota">
+              Grabar y formatear piden la contraseña de un administrador. En el explorador de archivos, el clic derecho sobre un archivo .iso ya ofrece Yeti Stick.
+            </p>
+          </article>
+
+          <article class="herramienta">
+            <div class="herramienta__cabecera">
+              <svg class="herramienta__icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path d="M3 9h18M6 6.8h.01M8.5 6.8h.01" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" />
+              </svg>
+              <div>
+                <h3 class="herramienta__nombre">Aplicaciones web de Yeti</h3>
+                <p class="herramienta__comando"><code>yetiwebapps</code></p>
+              </div>
+            </div>
+            <p class="herramienta__para">Para maestros y el encargado de cómputo</p>
+            <p class="herramienta__texto">
+              Convierte un sitio web en una aplicación del menú, con su propio icono y su propia ventana. Sirve para las plataformas que el grupo abre en cada clase. Funciona con Firefox y Chromium.
+            </p>
+            <p class="herramienta__nota">
+              Las que crea un alumno se borran al cerrar sesión. Para que se queden, hay que crearlas con una cuenta que guarde sus archivos.
+            </p>
+          </article>
         </div>
 
       </div>
@@ -481,6 +582,7 @@
         <ul class="pie__lista">
           <li><a href="#inicio">Inicio</a></li>
           <li><a href="#arquitectura">Cómo funciona</a></li>
+          <li><a href="#herramientas">Herramientas</a></li>
           <li><a href="#comparativa">Comparativa</a></li>
           <li><a href="#quienes-somos">Quiénes somos</a></li>
           <li><a href="#blog">Blog</a></li>
