@@ -1461,3 +1461,89 @@ code {
     color: var(--tinta-fuerte);
   }
 }
+
+/* ==========================================================================
+   PÁGINA DE BIENVENIDA (yetiwelcome/)
+   ========================================================================== */
+
+/* Las capturas miden 940 × 820: se muestran completas, sin recorte */
+.ventana {
+  width: min(100% - 2 * var(--esp-5), 36rem);
+  margin: var(--esp-8) auto 0;
+}
+
+.ventana__imagen,
+.pantalla__imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-md);
+}
+
+.ventana__pie {
+  margin-top: var(--esp-4);
+  font-size: 0.86rem;
+  text-align: center;
+  color: var(--tinta-suave);
+}
+
+.pasos {
+  max-width: 44rem;
+  margin-top: var(--esp-8);
+}
+
+.pantallas {
+  display: grid;
+  gap: var(--esp-5);
+  margin-top: var(--esp-8);
+}
+
+.pantalla {
+  display: flex;
+  flex-direction: column;
+}
+
+.pantalla__imagen {
+  margin-top: auto;
+  box-shadow: var(--sombra-sm);
+}
+
+.pantalla .prueba__texto {
+  margin-bottom: var(--esp-5);
+}
+
+.prueba--elevada {
+  background: var(--frost-elevated);
+}
+
+.volver {
+  margin-top: var(--esp-8);
+  text-align: center;
+}
+
+.herramienta__enlace {
+  margin-top: var(--esp-4);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sapphire);
+}
+
+.herramienta__enlace a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque);
+}
+
+@media (min-width: 768px) {
+  .pantallas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .pantallas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

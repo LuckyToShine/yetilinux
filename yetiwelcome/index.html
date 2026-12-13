@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Bienvenida: la primera ventana de Yeti Linux</title>
+
+  <meta name="description"
+    content="Bienvenida es la ventana que se abre al iniciar sesión en Yeti Linux. Explica a alumnos y maestros cómo funciona la computadora del salón, dónde pedir ayuda y dónde leer más.">
+  <meta name="author" content="Proyecto Yeti Linux">
+  <meta name="theme-color" content="#EEF3F8">
+
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 1.5 36.5 8.4V21c0 8.9-7 14.7-16.5 17.5C10.5 35.7 3.5 29.9 3.5 21V8.4z' fill='%230F4C9E'/%3E%3Cpath d='M9 28.5 15.4 17.8a1 1 0 0 1 1.7 0l2.6 4.4 3.3-6.6a1 1 0 0 1 1.8 0L31 28.5z' fill='%23EEF3F8'/%3E%3Ccircle cx='20' cy='9.6' r='2' fill='%23F4727E'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+  <a class="salto-contenido" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+
+      <a class="marca" href="../index.html#inicio">
+        <svg class="marca__icono" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true" focusable="false">
+          <path d="M20 1.5 36.5 8.4V21c0 8.9-7 14.7-16.5 17.5C10.5 35.7 3.5 29.9 3.5 21V8.4z" fill="#0F4C9E" />
+          <path d="M9 28.5 15.4 17.8a1 1 0 0 1 1.7 0l2.6 4.4 3.3-6.6a1 1 0 0 1 1.8 0L31 28.5z" fill="#EEF3F8" />
+          <circle cx="20" cy="9.6" r="2" fill="#F4727E" />
+        </svg>
+        <span class="marca__texto">Yeti&nbsp;Linux</span>
+      </a>
+
+      <input class="nav__estado" type="checkbox" id="nav-toggle"
+        aria-label="Abrir o cerrar el menú de navegación">
+      <label class="nav__boton" for="nav-toggle" aria-hidden="true">
+        <span class="nav__barras"></span>
+      </label>
+      <label class="nav__fondo" for="nav-toggle" aria-hidden="true"></label>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <ul class="nav__lista">
+          <li><a class="nav__enlace" href="../index.html#inicio">Inicio</a></li>
+          <li><a class="nav__enlace" href="../index.html#arquitectura">Cómo funciona</a></li>
+          <li><a class="nav__enlace" href="../index.html#herramientas">Herramientas</a></li>
+          <li><a class="nav__enlace" href="../index.html#comparativa">Comparativa</a></li>
+          <li><a class="nav__enlace" href="../index.html#quienes-somos">Quiénes somos</a></li>
+          <li><a class="nav__enlace" href="../index.html#blog">Blog</a></li>
+          <li><a class="nav__enlace" href="../index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- PORTADA DE LA HERRAMIENTA -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="contenedor hero__cabecera">
+        <p class="eyebrow">Herramientas de Yeti Linux</p>
+        <h1 class="hero__titulo" id="hero-titulo">Bienvenida</h1>
+
+        <p class="hero__descripcion">
+          Es la ventana que aparece al iniciar sesión en cada computadora del salón. Explica a alumnos y maestros cómo usar su equipo, dónde pedir ayuda y dónde leer más.
+        </p>
+      </div>
+
+      <figure class="ventana">
+        <img class="ventana__imagen" src="../assets/yetiwelcome/1-bienvenida.webp" width="940" height="820"
+          alt="Ventana de Bienvenida con el mensaje «Te damos la bienvenida a Yeti Linux», la versión del sistema y el botón «¡Empecemos!». A la izquierda están las páginas Bienvenida, Primeros pasos, Documentación, Ayuda y Contribuir.">
+        <figcaption class="ventana__pie">La página de inicio muestra la versión instalada y un botón que lleva a Primeros pasos.</figcaption>
+      </figure>
+    </section>
+
+    <!-- QUÉ HAY EN LA VENTANA -->
+    <section class="seccion seccion--blanca" id="paginas" aria-labelledby="paginas-titulo">
+      <div class="contenedor">
+
+        <div class="seccion__encabezado">
+          <p class="eyebrow">Qué hay en la ventana</p>
+          <h2 class="seccion__titulo" id="paginas-titulo">Cinco páginas, todas en español</h2>
+          <p class="seccion__entradilla">
+            Las páginas están en la barra de la izquierda. Abajo hay un botón para pasar a inglés y una casilla para que la ventana no salga al iniciar.
+          </p>
+        </div>
+
+        <div class="pasos">
+          <div>
+            <p class="eyebrow">Primeros pasos</p>
+            <h3 class="declaracion__titulo">Lo que conviene saber antes de empezar la clase</h3>
+            <ul class="lista-check">
+              <li>Guardar el trabajo fuera de la computadora, porque al apagar se borra. El botón «Abrir archivos» abre el explorador.</li>
+              <li>Cambiar los colores del escritorio. El tema elegido dura hasta que se apaga el equipo.</li>
+              <li>Abrir la configuración del sistema para ajustar pantalla, sonido, red e idioma.</li>
+              <li>Encontrar los programas de clase: LibreOffice, QGIS, Python y VS Code.</li>
+              <li>Saber quién instala programas nuevos: el encargado de cómputo, desde un solo archivo de configuración.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pantallas">
+          <article class="prueba pantalla">
+            <h3 class="prueba__titulo">Documentación</h3>
+            <p class="prueba__texto">
+              Lleva a la explicación de cómo funciona Yeti Linux, a las notas del equipo BETA, a la guía de KDE Plasma en español y al manual de NixOS, que está en inglés.
+            </p>
+            <img class="pantalla__imagen" src="../assets/yetiwelcome/3-documentacion.webp" width="940" height="820" loading="lazy"
+              alt="Página Documentación con cuatro enlaces: Cómo funciona Yeti Linux, Notas del equipo BETA, Guía de KDE Plasma y Manual de NixOS.">
+          </article>
+
+          <article class="prueba pantalla">
+            <h3 class="prueba__titulo">Ayuda</h3>
+            <p class="prueba__texto">
+              Pide a los alumnos que consulten primero a su maestro o al encargado. Si el problema sigue, da el contacto del equipo BETA, que responde en menos de 2 días hábiles, y el foro de la comunidad de NixOS.
+            </p>
+            <img class="pantalla__imagen" src="../assets/yetiwelcome/4-ayuda.webp" width="940" height="820" loading="lazy"
+              alt="Página Ayuda con los datos del equipo BETA, el foro de la comunidad de NixOS y un consejo para pedir ayuda con información precisa.">
+          </article>
+
+          <article class="prueba pantalla">
+            <h3 class="prueba__titulo">Contribuir</h3>
+            <p class="prueba__texto">
+              Enlaza el proyecto en GitHub, donde se puede reportar un error o proponer un cambio.
+            </p>
+            <img class="pantalla__imagen" src="../assets/yetiwelcome/5-contribuir.webp" width="940" height="820" loading="lazy"
+              alt="Página Contribuir con el enlace al proyecto Yeti Linux en GitHub.">
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PARA EL ENCARGADO -->
+    <section class="seccion" id="encargado" aria-labelledby="encargado-titulo">
+      <div class="contenedor">
+
+        <div class="seccion__encabezado">
+          <p class="eyebrow">Para el encargado de cómputo</p>
+          <h2 class="seccion__titulo" id="encargado-titulo">Cómo se comporta en el laboratorio</h2>
+        </div>
+
+        <div class="pruebas">
+          <article class="prueba prueba--elevada">
+            <h3 class="prueba__titulo">Sale en cada inicio de sesión</h3>
+            <p class="prueba__texto">
+              Si alguien quita la casilla «Mostrar esta ventana al iniciar», deja de salir. Pero las carpetas de los alumnos se borran al apagar, así que en el siguiente arranque vuelve a aparecer. Abierta desde el menú, siempre se muestra.
+            </p>
+          </article>
+
+          <article class="prueba prueba--elevada">
+            <h3 class="prueba__titulo">Español primero</h3>
+            <p class="prueba__texto">
+              Abre en español aunque el sistema esté en otro idioma. El botón ES / EN cambia el idioma al momento, y el comando <code>yetiwelcome --lang en</code> la abre en inglés.
+            </p>
+          </article>
+        </div>
+
+        <div class="declaracion">
+          <div class="declaracion__texto">
+            <h3 class="declaracion__titulo">Se instala con una línea</h3>
+            <p class="parrafo">
+              Basta con agregar el paquete a la lista de programas del archivo de configuración. NixOS se encarga de que la ventana abra al iniciar sesión.
+            </p>
+            <p class="parrafo">
+              Bienvenida es una versión en Rust de la ventana de bienvenida de Linux Mint, hecha con Slint. Es software libre con licencia GPL-3.0 o posterior, y el código está en <a href="https://github.com/LuckyToShine/yetiwelcome" target="_blank" rel="noopener noreferrer">GitHub<span class="solo-lectores"> (se abre en una pestaña nueva)</span></a>.
+            </p>
+          </div>
+
+          <figure class="codigo">
+            <figcaption class="codigo__ruta">/etc/nixos/configuration.nix</figcaption>
+            <pre class="codigo__bloque"><code>environment.systemPackages = [
+  yetiwelcome
+];</code></pre>
+          </figure>
+        </div>
+
+        <p class="volver">
+          <a class="boton boton--primario" href="../index.html#herramientas">Ver las otras herramientas</a>
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie seccion--oscura">
+    <div class="contenedor pie__reja">
+
+      <div class="pie__marca">
+        <a class="marca marca--clara" href="../index.html#inicio">
+          <svg class="marca__icono" viewBox="0 0 40 40" width="28" height="28" aria-hidden="true" focusable="false">
+            <path d="M20 1.5 36.5 8.4V21c0 8.9-7 14.7-16.5 17.5C10.5 35.7 3.5 29.9 3.5 21V8.4z" fill="#0F4C9E" />
+            <path d="M9 28.5 15.4 17.8a1 1 0 0 1 1.7 0l2.6 4.4 3.3-6.6a1 1 0 0 1 1.8 0L31 28.5z" fill="#EEF3F8" />
+            <circle cx="20" cy="9.6" r="2" fill="#F4727E" />
+          </svg>
+          <span class="marca__texto">Yeti&nbsp;Linux</span>
+        </a>
+        <p class="pie__lema">
+          Sistema operativo gratuito y fácil de mantener para laboratorios escolares, basado en NixOS y KDE Plasma.
+        </p>
+      </div>
+
+      <nav class="pie__columna" aria-label="Navegación del pie de página">
+        <h2 class="pie__titulo">Navegación</h2>
+        <ul class="pie__lista">
+          <li><a href="../index.html#inicio">Inicio</a></li>
+          <li><a href="../index.html#arquitectura">Cómo funciona</a></li>
+          <li><a href="../index.html#herramientas">Herramientas</a></li>
+          <li><a href="../index.html#comparativa">Comparativa</a></li>
+          <li><a href="../index.html#quienes-somos">Quiénes somos</a></li>
+          <li><a href="../index.html#blog">Blog</a></li>
+          <li><a href="../index.html#contacto">Contacto</a></li>
+          <li><a href="../index.html#descargar">Descargar beta</a></li>
+        </ul>
+      </nav>
+
+      <div class="pie__columna">
+        <h2 class="pie__titulo">Proyecto y ecosistema</h2>
+        <ul class="pie__lista">
+          <li>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+              GitHub<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://nixos.org" target="_blank" rel="noopener noreferrer">
+              NixOS<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://kde.org" target="_blank" rel="noopener noreferrer">
+              KDE<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://calamares.io" target="_blank" rel="noopener noreferrer">
+              Calamares<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="contenedor pie__base">
+      <p>2026 Proyecto Yeti Linux. Software libre.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
